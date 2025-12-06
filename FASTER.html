@@ -1,0 +1,3830 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FASTER</title>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+			font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+		}
+		
+		body {
+			background-color: #ffffff;
+			color: #333333;
+			min-height: 100vh;
+			overflow-x: hidden;
+			transition: all 0.3s ease;
+		}
+		
+		/* 主题颜色样式 */
+		.theme-silver-white {
+			--primary-bg: #f8f9fa;
+			--secondary-bg: #e9ecef;
+			--text-color: #2c3e50;
+			--border-color: #dee2e6;
+			--accent-color: #6c757d;
+			--header-bg: #f8f9fa;
+			--search-bg: #ffffff;
+			--modal-bg: #ffffff;
+			--card-bg: #ffffff;
+			--button-bg: #6c757d;
+			--button-text: #ffffff;
+		}
+		
+		.theme-black {
+			--primary-bg: #1a1a1a;
+			--secondary-bg: #2d2d2d;
+			--text-color: #ffffff;
+			--border-color: #444444;
+			--accent-color: #666666;
+			--header-bg: #2d2d2d;
+			--search-bg: #1a1a1a;
+			--modal-bg: #2d2d2d;
+			--card-bg: #3a3a3a;
+			--button-bg: #666666;
+			--button-text: #ffffff;
+		}
+		
+		.theme-pure-white {
+			--primary-bg: #ffffff;
+			--secondary-bg: #f8f9fa;
+			--text-color: #000000;
+			--border-color: #dddddd;
+			--accent-color: #666666;
+			--header-bg: #ffffff;
+			--search-bg: #ffffff;
+			--modal-bg: #ffffff;
+			--card-bg: #f8f9fa;
+			--button-bg: #666666;
+			--button-text: #ffffff;
+		}
+
+		.theme-gray {
+			--primary-bg: #808080;
+			--secondary-bg: #a0a0a0;
+			--text-color: #ffffff;
+			--border-color: #606060;
+			--accent-color: #404040;
+			--header-bg: #606060;
+			--search-bg: #909090;
+			--modal-bg: #a0a0a0;
+			--card-bg: #b0b0b0;
+			--button-bg: #404040;
+			--button-text: #ffffff;
+		}
+
+		/* 特殊全屏背景样式 */
+		.owner-background {
+			background: linear-gradient(135deg, #ffd700 0%, #ffec8b 30%, #ffffff 100%) !important;
+			position: relative;
+			overflow: hidden;
+		}
+		
+		.owner-background::before {
+			content: "👑";
+			position: absolute;
+			top: 20px;
+			right: 20px;
+			font-size: 3rem;
+			opacity: 0.3;
+			color: #ffd700;
+			text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+			z-index: 1;
+		}
+		
+		.super-owner-background {
+			background: linear-gradient(135deg, #2d0b47 0%, #4a235a 50%, #6c3483 100%) !important;
+			position: relative;
+			overflow: hidden;
+		}
+		
+		.super-owner-background::before {
+			content: "⚡";
+			position: absolute;
+			top: 20px;
+			right: 20px;
+			font-size: 3rem;
+			opacity: 0.3;
+			color: #ffffff;
+			text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+			z-index: 1;
+		}
+		
+		.super-owner-background::after {
+			content: "★";
+			position: absolute;
+			top: 25px;
+			right: 25px;
+			font-size: 2rem;
+			opacity: 0.5;
+			color: #4a235a;
+			z-index: 2;
+		}
+		
+		.mod-background {
+			background: linear-gradient(135deg, #1e88e5 0%, #64b5f6 50%, #ffffff 100%) !important;
+			position: relative;
+			overflow: hidden;
+		}
+		
+		.mod-background::before {
+			content: "🛡️";
+			position: absolute;
+			top: 20px;
+			right: 20px;
+			font-size: 3rem;
+			opacity: 0.3;
+			color: #1e88e5;
+			text-shadow: 0 0 20px rgba(30, 136, 229, 0.5);
+			z-index: 1;
+		}
+
+		/* 应用主题变量 */
+		body {
+			background: var(--primary-bg);
+			color: var(--text-color);
+		}
+
+		.browser-header {
+			background: var(--header-bg);
+			border-bottom: 1px solid var(--border-color);
+		}
+
+		.pc-search-box {
+			background: var(--search-bg);
+			border: 1px solid var(--border-color);
+		}
+
+		.pc-search-input {
+			background: var(--search-bg);
+			color: var(--text-color);
+		}
+
+		.search-engine-selector {
+			background: var(--secondary-bg);
+			border: 1px solid var(--border-color);
+			color: var(--text-color);
+		}
+
+		.search-engine-icon {
+			color: var(--text-color);
+		}
+
+		.engine-dropdown {
+			background: var(--search-bg);
+			border: 1px solid var(--border-color);
+		}
+
+		.engine-option {
+			color: var(--text-color);
+		}
+
+		.engine-option:hover {
+			background: var(--secondary-bg);
+		}
+
+		.auth-btn {
+			border: 2px solid var(--accent-color);
+			color: var(--text-color);
+			background: transparent;
+		}
+
+		.auth-btn:hover {
+			background: var(--accent-color);
+			color: white;
+		}
+
+		.home-btn {
+			background: var(--accent-color);
+			color: white;
+			border: none;
+			border-radius: 50%;
+			width: 32px;
+			height: 32px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
+			transition: opacity 0.3s;
+		}
+
+		.home-btn:hover {
+			opacity: 0.8;
+		}
+		
+		/* 欢迎页面样式 */
+		.welcome-page {
+			min-height: 100vh;
+			display: flex;
+			flex-direction: column;
+			background: var(--primary-bg);
+			color: var(--text-color);
+			position: relative;
+			overflow: hidden;
+		}
+		
+		.welcome-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 20px 40px;
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			z-index: 10;
+		}
+		
+		.logo {
+			font-size: 2rem;
+			font-weight: 800;
+			letter-spacing: 1px;
+			color: var(--text-color);
+		}
+		
+		.auth-buttons {
+			display: flex;
+			gap: 15px;
+		}
+		
+		.auth-btn {
+			padding: 10px 20px;
+			border-radius: 25px;
+			cursor: pointer;
+			font-weight: 600;
+			transition: all 0.3s;
+		}
+		
+		.welcome-content {
+			flex: 1;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			text-align: center;
+			padding: 0 20px;
+			position: relative;
+			z-index: 2;
+		}
+		
+		.advantages-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			gap: 30px;
+			max-width: 1000px;
+			margin-top: 40px;
+		}
+		
+		.advantage-card {
+			background: var(--card-bg);
+			padding: 30px;
+			border-radius: 15px;
+			box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+			text-align: center;
+			transition: all 0.6s ease;
+			opacity: 0;
+			transform: translateY(50px);
+		}
+		
+		.advantage-card.visible {
+			opacity: 1;
+			transform: translateY(0);
+		}
+		
+		.advantage-card:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+		}
+		
+		.advantage-icon {
+			font-size: 3rem;
+			margin-bottom: 20px;
+			color: var(--accent-color);
+		}
+		
+		.advantage-title {
+			font-size: 1.5rem;
+			margin-bottom: 15px;
+			color: var(--text-color);
+		}
+		
+		.advantage-desc {
+			color: var(--accent-color);
+			line-height: 1.6;
+		}
+		
+		/* 竖着排列的性能统计 */
+		.performance-stats {
+			display: flex;
+			flex-direction: column;
+			gap: 25px;
+			margin-top: 50px;
+			align-items: center;
+		}
+		
+		.stat-item {
+			text-align: center;
+		}
+		
+		.stat-value {
+			font-size: 2.5rem;
+			font-weight: 700;
+			color: var(--text-color);
+		}
+		
+		.stat-label {
+			font-size: 1rem;
+			color: var(--accent-color);
+			margin-top: 5px;
+		}
+		
+		/* 浏览器主界面 */
+		.browser-interface {
+			min-height: 100vh;
+			display: none;
+			flex-direction: column;
+		}
+		
+		.browser-header {
+			display: flex;
+			align-items: center;
+			padding: 8px 15px;
+			gap: 12px;
+			height: 55px;
+		}
+		
+		/* 主题选择器 - 正方形布局 */
+		.browser-controls {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			grid-template-rows: 1fr 1fr;
+			gap: 3px;
+			width: 24px;
+			height: 24px;
+		}
+		
+		.control-btn {
+			width: 10px;
+			height: 10px;
+			border-radius: 2px;
+			border: none;
+			cursor: pointer;
+			transition: transform 0.2s;
+		}
+		
+		.control-btn:hover {
+			transform: scale(1.1);
+		}
+		
+		.control-btn.silver { background: #c0c0c0; }
+		.control-btn.black { background: #000000; }
+		.control-btn.white { background: #ffffff; border: 1px solid #ddd; }
+		.control-btn.gray { background: #808080; }
+		
+		.search-engine-selector {
+			display: flex;
+			align-items: center;
+			padding: 6px 12px;
+			border-radius: 15px;
+			cursor: pointer;
+			position: relative;
+			font-size: 13px;
+			gap: 6px;
+		}
+		
+		.search-engine-icon {
+			font-size: 14px;
+		}
+		
+		.engine-dropdown {
+			position: absolute;
+			top: 100%;
+			left: 0;
+			border-radius: 8px;
+			box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+			display: none;
+			z-index: 100;
+			min-width: 140px;
+			margin-top: 5px;
+		}
+		
+		.engine-dropdown.show {
+			display: block;
+		}
+		
+		.engine-option {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			padding: 10px 12px;
+			cursor: pointer;
+			transition: background 0.3s;
+			font-size: 13px;
+		}
+		
+		.engine-option:hover {
+			background: var(--secondary-bg);
+		}
+		
+		.engine-option i {
+			font-size: 14px;
+			width: 16px;
+			text-align: center;
+		}
+		
+		/* 顶部搜索框 */
+		.search-container {
+			flex: 1;
+			display: flex;
+			max-width: 400px;
+		}
+		
+		.pc-search-box {
+			display: flex;
+			width: 100%;
+			border-radius: 20px;
+			overflow: hidden;
+			box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+		}
+		
+		.pc-search-input {
+			flex: 1;
+			padding: 8px 15px;
+			border: none;
+			outline: none;
+			font-size: 14px;
+		}
+		
+		.pc-search-button {
+			background: var(--accent-color);
+			color: white;
+			border: none;
+			padding: 0 15px;
+			cursor: pointer;
+			transition: opacity 0.3s;
+		}
+		
+		.pc-search-button:hover {
+			opacity: 0.8;
+		}
+		
+		.user-info {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+		
+		.user-avatar {
+			width: 32px;
+			height: 32px;
+			border-radius: 50%;
+			background: var(--accent-color);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: white;
+			font-weight: bold;
+			font-size: 14px;
+			cursor: pointer;
+			position: relative;
+			background-size: cover;
+			background-position: center;
+			transition: transform 0.2s;
+		}
+		
+		.user-avatar:hover {
+			transform: scale(1.05);
+		}
+		
+		.user-badge {
+			position: absolute;
+			bottom: -2px;
+			right: -2px;
+			border-radius: 50%;
+			width: 14px;
+			height: 14px;
+			font-size: 8px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-weight: bold;
+			border: 2px solid var(--header-bg);
+		}
+		
+		.user-badge.owner {
+			background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+			color: #000;
+		}
+		
+		.user-badge.mod {
+			background: linear-gradient(45deg, #4ecdc4, #44a08d);
+			color: white;
+		}
+		
+		/* 网络速度指示器 - 缩小版 */
+		.network-speed {
+			display: flex;
+			align-items: center;
+			gap: 3px;
+			font-size: 10px;
+			color: var(--text-color);
+			margin-left: 8px;
+			white-space: nowrap;
+		}
+		
+		.speed-indicator {
+			width: 3px;
+			height: 8px;
+			background: var(--accent-color);
+			border-radius: 1px;
+			animation: pulse 1.5s infinite;
+		}
+		
+		.speed-indicator:nth-child(2) {
+			animation-delay: 0.2s;
+		}
+		
+		.speed-indicator:nth-child(3) {
+			animation-delay: 0.4s;
+		}
+		
+		@keyframes pulse {
+			0%, 100% { opacity: 0.3; }
+			50% { opacity: 1; }
+		}
+		
+		.settings-btn {
+			background: none;
+			border: none;
+			color: var(--text-color);
+			cursor: pointer;
+			padding: 6px;
+			border-radius: 50%;
+			transition: background 0.3s;
+		}
+		
+		.settings-btn:hover {
+			background: var(--secondary-bg);
+		}
+		
+		.browser-content {
+			flex: 1;
+			display: flex;
+			flex-direction: column;
+		}
+		
+		.home-page {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			height: 100%;
+			padding: 40px;
+			background: var(--primary-bg);
+		}
+		
+		.home-title {
+			font-size: 4rem;
+			font-weight: 800;
+			margin-bottom: 40px;
+			color: var(--text-color);
+			letter-spacing: 2px;
+			text-align: center;
+		}
+		
+		.main-search-container {
+			display: flex;
+			flex-direction: column;
+			width: 100%;
+			max-width: 600px;
+			align-items: center;
+		}
+		
+		.main-search-box {
+			display: flex;
+			width: 100%;
+			border-radius: 30px;
+			background: var(--search-bg);
+			overflow: hidden;
+			border: 1px solid var(--border-color);
+			box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+			margin-bottom: 30px;
+		}
+		
+		.main-search-input {
+			flex: 1;
+			padding: 18px 20px;
+			border: none;
+			outline: none;
+			font-size: 18px;
+			background: var(--search-bg);
+			color: var(--text-color);
+		}
+		
+		.main-search-button {
+			background: var(--accent-color);
+			color: white;
+			border: none;
+			padding: 0 25px;
+			cursor: pointer;
+			transition: opacity 0.3s;
+			font-size: 18px;
+		}
+		
+		.main-search-button:hover {
+			opacity: 0.8;
+		}
+		
+		.webview-container {
+			flex: 1;
+			position: relative;
+			display: flex;
+			flex-direction: column;
+		}
+		
+		.webview {
+			width: 100%;
+			height: 100%;
+			border: none;
+			background: #ffffff;
+		}
+
+		/* 快速网站 */
+		.quick-sites {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+			gap: 20px;
+			max-width: 600px;
+			margin-top: 30px;
+		}
+		
+		.site-item {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			text-decoration: none;
+			color: var(--accent-color);
+			transition: transform 0.2s;
+			cursor: pointer;
+			padding: 15px;
+		}
+		
+		.site-item:hover {
+			transform: translateY(-5px);
+		}
+		
+		.site-icon {
+			width: 50px;
+			height: 50px;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			margin-bottom: 8px;
+			font-size: 20px;
+			color: white;
+			background: var(--accent-color);
+		}
+		
+		.add-site {
+			background: var(--secondary-bg);
+			color: var(--accent-color);
+		}
+		
+		.site-name {
+			font-size: 12px;
+			text-align: center;
+			word-break: break-word;
+		}
+		
+		/* 全屏设置界面 */
+		.fullscreen-ui {
+			position: fixed;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			background: var(--primary-bg);
+			z-index: 1000;
+			display: none;
+			flex-direction: column;
+			overflow-y: auto;
+		}
+		
+		.fullscreen-header {
+			display: flex;
+			align-items: center;
+			padding: 20px;
+			border-bottom: 1px solid var(--border-color);
+			background: var(--header-bg);
+		}
+		
+		.back-btn {
+			background: none;
+			border: none;
+			color: var(--text-color);
+			font-size: 1.2rem;
+			cursor: pointer;
+			padding: 10px;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			transition: background 0.3s;
+			border-radius: 8px;
+		}
+		
+		.back-btn:hover {
+			background: var(--secondary-bg);
+		}
+		
+		.fullscreen-title {
+			font-size: 1.8rem;
+			font-weight: 700;
+			margin-left: 20px;
+			color: var(--text-color);
+		}
+		
+		.fullscreen-content {
+			flex: 1;
+			padding: 30px;
+			max-width: 1200px;
+			margin: 0 auto;
+			width: 100%;
+		}
+		
+		/* 设置菜单 */
+		.settings-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			gap: 20px;
+			margin-top: 30px;
+		}
+		
+		.settings-card {
+			background: var(--card-bg);
+			border-radius: 12px;
+			padding: 25px;
+			box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+			transition: transform 0.3s, box-shadow 0.3s;
+			cursor: pointer;
+			border: 1px solid var(--border-color);
+		}
+		
+		.settings-card:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+		}
+		
+		.settings-card-icon {
+			font-size: 2.5rem;
+			margin-bottom: 15px;
+			color: var(--accent-color);
+		}
+		
+		.settings-card-title {
+			font-size: 1.3rem;
+			font-weight: 600;
+			margin-bottom: 10px;
+			color: var(--text-color);
+		}
+		
+		.settings-card-desc {
+			color: var(--accent-color);
+			line-height: 1.5;
+		}
+		
+		/* 认证模态框 */
+		.auth-modal {
+			position: fixed;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			background: rgba(0,0,0,0.7);
+			display: none;
+			justify-content: center;
+			align-items: center;
+			z-index: 1000;
+			overflow-y: auto;
+			padding: 20px;
+		}
+		
+		.auth-container {
+			background: var(--modal-bg);
+			border-radius: 12px;
+			width: 100%;
+			max-width: 500px;
+			overflow: hidden;
+			box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+			margin: auto;
+			border: 1px solid var(--border-color);
+		}
+		
+		.auth-header {
+			padding: 30px;
+			text-align: center;
+			background: var(--secondary-bg);
+			border-bottom: 1px solid var(--border-color);
+		}
+		
+		.auth-title {
+			font-size: 1.8rem;
+			margin-bottom: 10px;
+			color: var(--text-color);
+			font-weight: 800;
+		}
+		
+		.auth-subtitle {
+			color: var(--accent-color);
+		}
+		
+		.auth-tabs {
+			display: flex;
+			border-bottom: 1px solid var(--border-color);
+		}
+		
+		.auth-tab {
+			flex: 1;
+			padding: 15px;
+			text-align: center;
+			cursor: pointer;
+			background: var(--secondary-bg);
+			transition: all 0.3s;
+			color: var(--accent-color);
+		}
+		
+		.auth-tab.active {
+			background: var(--modal-bg);
+			font-weight: 600;
+			border-bottom: 2px solid var(--accent-color);
+			color: var(--text-color);
+		}
+		
+		.auth-form {
+			padding: 30px;
+		}
+		
+		.form-group {
+			margin-bottom: 20px;
+		}
+		
+		.form-label {
+			display: block;
+			margin-bottom: 8px;
+			font-weight: 600;
+			color: var(--text-color);
+		}
+		
+		.form-input {
+			width: 100%;
+			padding: 15px;
+			border: 1px solid var(--border-color);
+			border-radius: 8px;
+			font-size: 16px;
+			background: var(--search-bg);
+			color: var(--text-color);
+			transition: border-color 0.3s;
+		}
+		
+		.form-input:focus {
+			outline: none;
+			border-color: var(--accent-color);
+		}
+		
+		.captcha-container {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			margin-bottom: 20px;
+		}
+		
+		.captcha-box {
+			flex: 1;
+			height: 50px;
+			background: var(--secondary-bg);
+			border-radius: 8px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-family: monospace;
+			font-size: 1.5rem;
+			letter-spacing: 5px;
+			user-select: none;
+			color: var(--text-color);
+			border: 1px solid var(--border-color);
+		}
+		
+		.refresh-captcha {
+			padding: 10px;
+			background: var(--accent-color);
+			color: white;
+			border: none;
+			border-radius: 8px;
+			cursor: pointer;
+		}
+		
+		.auth-button {
+			width: 100%;
+			padding: 15px;
+			background: var(--button-bg);
+			color: var(--button-text);
+			border: none;
+			border-radius: 8px;
+			font-size: 16px;
+			font-weight: 600;
+			cursor: pointer;
+			transition: background 0.3s;
+		}
+		
+		.auth-button:hover {
+			opacity: 0.9;
+		}
+		
+		.auth-footer {
+			padding: 20px;
+			text-align: center;
+			border-top: 1px solid var(--border-color);
+			background: var(--secondary-bg);
+		}
+		
+		.contact-info {
+			color: var(--accent-color);
+			font-size: 14px;
+		}
+		
+		.contact-email {
+			color: var(--text-color);
+			text-decoration: none;
+		}
+		
+		.error-message {
+			color: #dc3545;
+			font-size: 14px;
+			margin-top: 5px;
+			display: none;
+		}
+		
+		/* 帐户信息页面 */
+		.account-section {
+			background: var(--card-bg);
+			border-radius: 12px;
+			padding: 30px;
+			margin-bottom: 30px;
+			box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+		}
+		
+		.account-info {
+			display: flex;
+			align-items: center;
+			gap: 20px;
+			margin-bottom: 25px;
+		}
+		
+		.account-avatar-large {
+			width: 100px;
+			height: 100px;
+			border-radius: 50%;
+			background: var(--accent-color);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: white;
+			font-size: 2.5rem;
+			font-weight: bold;
+			background-size: cover;
+			background-position: center;
+			cursor: pointer;
+			position: relative;
+			border: 3px solid var(--border-color);
+		}
+		
+		.avatar-edit {
+			position: absolute;
+			bottom: 5px;
+			right: 5px;
+			background: var(--accent-color);
+			color: white;
+			border-radius: 50%;
+			width: 30px;
+			height: 30px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 14px;
+			border: 2px solid var(--card-bg);
+		}
+		
+		.account-details {
+			flex: 1;
+		}
+		
+		.account-name {
+			font-size: 1.8rem;
+			font-weight: 700;
+			margin-bottom: 8px;
+			color: var(--text-color);
+		}
+		
+		.account-role {
+			font-size: 1.1rem;
+			color: var(--accent-color);
+			margin-bottom: 12px;
+			padding: 5px 12px;
+			background: var(--secondary-bg);
+			border-radius: 20px;
+			display: inline-block;
+		}
+		
+		.account-bio {
+			font-size: 1rem;
+			color: var(--text-color);
+			opacity: 0.8;
+			line-height: 1.5;
+			white-space: pre-line;
+		}
+		
+		.account-actions {
+			display: flex;
+			gap: 12px;
+			flex-wrap: wrap;
+			margin-top: 20px;
+		}
+		
+		.action-btn {
+			padding: 12px 20px;
+			border: 1px solid var(--border-color);
+			background: var(--secondary-bg);
+			color: var(--text-color);
+			border-radius: 8px;
+			cursor: pointer;
+			transition: all 0.3s;
+			font-weight: 600;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+		
+		.action-btn:hover {
+			background: var(--accent-color);
+			color: white;
+			transform: translateY(-2px);
+		}
+		
+		.action-btn.danger {
+			background: #dc3545;
+			color: white;
+			border-color: #dc3545;
+		}
+		
+		.action-btn.danger:hover {
+			background: #c82333;
+		}
+		
+		.action-btn.primary {
+			background: var(--button-bg);
+			color: var(--button-text);
+			border-color: var(--button-bg);
+		}
+		
+		.accounts-list {
+			margin-top: 30px;
+		}
+		
+		.account-item {
+			display: flex;
+			align-items: center;
+			gap: 15px;
+			padding: 15px;
+			border: 1px solid var(--border-color);
+			border-radius: 8px;
+			margin-bottom: 12px;
+			cursor: pointer;
+			transition: background 0.3s;
+			background: var(--secondary-bg);
+		}
+		
+		.account-item:hover {
+			background: var(--card-bg);
+			transform: translateY(-2px);
+		}
+		
+		.account-item.current {
+			border-color: var(--accent-color);
+			background: var(--card-bg);
+			box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+		}
+		
+		.account-item-avatar {
+			width: 50px;
+			height: 50px;
+			border-radius: 50%;
+			background: var(--accent-color);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: white;
+			font-weight: bold;
+			font-size: 1.2rem;
+			background-size: cover;
+			background-position: center;
+			position: relative;
+		}
+		
+		.history-item {
+			padding: 15px;
+			border-bottom: 1px solid var(--border-color);
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			transition: background 0.3s;
+			cursor: pointer;
+		}
+		
+		.history-item:hover {
+			background: var(--secondary-bg);
+		}
+		
+		.history-url {
+			flex: 1;
+			font-size: 1rem;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+		
+		.history-time {
+			font-size: 0.9rem;
+			color: var(--accent-color);
+		}
+		
+		.theme-options {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+			gap: 15px;
+			margin-top: 20px;
+		}
+		
+		.theme-option {
+			padding: 20px;
+			border: 2px solid var(--border-color);
+			border-radius: 12px;
+			cursor: pointer;
+			text-align: center;
+			transition: all 0.3s;
+			background: var(--secondary-bg);
+		}
+		
+		.theme-option.active {
+			border-color: var(--accent-color);
+			background: var(--card-bg);
+			box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+		}
+		
+		.theme-option:hover {
+			transform: translateY(-3px);
+		}
+		
+		.language-options {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+			gap: 10px;
+			margin-top: 20px;
+		}
+		
+		.language-option {
+			padding: 15px;
+			border: 1px solid var(--border-color);
+			border-radius: 8px;
+			cursor: pointer;
+			transition: background 0.3s;
+			text-align: center;
+			background: var(--secondary-bg);
+		}
+		
+		.language-option.active {
+			background: var(--accent-color);
+			color: white;
+		}
+		
+		.language-option:hover {
+			background: var(--card-bg);
+		}
+
+		/* 管理面板 */
+		.admin-panel {
+			background: var(--card-bg);
+			border-radius: 12px;
+			padding: 30px;
+			margin-bottom: 30px;
+			box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+		}
+		
+		.admin-section-title {
+			font-size: 1.5rem;
+			margin-bottom: 20px;
+			padding-bottom: 10px;
+			border-bottom: 1px solid var(--border-color);
+			color: var(--text-color);
+		}
+		
+		.user-stats {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+			gap: 20px;
+			margin-bottom: 30px;
+		}
+		
+		.stat-card {
+			background: var(--secondary-bg);
+			padding: 20px;
+			border-radius: 8px;
+			text-align: center;
+		}
+		
+		.stat-number {
+			font-size: 2rem;
+			font-weight: 700;
+			color: var(--text-color);
+			margin-bottom: 5px;
+		}
+		
+		.stat-label {
+			color: var(--accent-color);
+			font-size: 0.9rem;
+		}
+		
+		.user-list {
+			margin-top: 20px;
+		}
+		
+		.user-item {
+			display: flex;
+			align-items: center;
+			gap: 15px;
+			padding: 15px;
+			border: 1px solid var(--border-color);
+			border-radius: 8px;
+			margin-bottom: 12px;
+			background: var(--secondary-bg);
+		}
+		
+		.user-item:hover {
+			background: var(--card-bg);
+		}
+		
+		.user-item-avatar {
+			width: 40px;
+			height: 40px;
+			border-radius: 50%;
+			background: var(--accent-color);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: white;
+			font-weight: bold;
+			background-size: cover;
+			background-position: center;
+			position: relative;
+		}
+		
+		.user-details {
+			flex: 1;
+		}
+		
+		.user-name {
+			font-weight: 600;
+			margin-bottom: 5px;
+		}
+		
+		.user-email {
+			font-size: 0.9rem;
+			color: var(--accent-color);
+		}
+		
+		.user-role {
+			padding: 3px 8px;
+			border-radius: 12px;
+			font-size: 0.8rem;
+			background: var(--accent-color);
+			color: white;
+		}
+		
+		.user-actions {
+			display: flex;
+			gap: 8px;
+		}
+		
+		.small-btn {
+			padding: 6px 12px;
+			border: 1px solid var(--border-color);
+			background: var(--secondary-bg);
+			color: var(--text-color);
+			border-radius: 6px;
+			cursor: pointer;
+			font-size: 0.8rem;
+			transition: all 0.3s;
+		}
+		
+		.small-btn:hover {
+			background: var(--accent-color);
+			color: white;
+		}
+		
+		.small-btn.danger {
+			background: #dc3545;
+			color: white;
+			border-color: #dc3545;
+		}
+		
+		.small-btn.danger:hover {
+			background: #c82333;
+		}
+		
+		.small-btn.success {
+			background: #28a745;
+			color: white;
+			border-color: #28a745;
+		}
+		
+		.small-btn.success:hover {
+			background: #218838;
+		}
+		
+		/* 全屏图片展示 */
+		.fullscreen-image {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100vw;
+			height: 100vh;
+			background: black;
+			z-index: 2000;
+			display: none;
+		}
+		
+		.fullscreen-image img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+		
+		.image-back-btn {
+			position: absolute;
+			top: 20px;
+			left: 20px;
+			background: rgba(0,0,0,0.5);
+			color: white;
+			border: none;
+			padding: 10px 15px;
+			border-radius: 5px;
+			cursor: pointer;
+			font-size: 16px;
+			z-index: 2001;
+			display: flex;
+			align-items: center;
+			gap: 5px;
+		}
+		
+		.image-back-btn:hover {
+			background: rgba(0,0,0,0.7);
+		}
+		
+		/* 响应式设计 */
+		@media (max-width: 768px) {
+			.browser-header {
+				padding: 6px 10px;
+				gap: 8px;
+				height: 50px;
+			}
+			
+			.search-engine-selector {
+				padding: 4px 8px;
+				font-size: 12px;
+			}
+			
+			.search-engine-icon {
+				font-size: 12px;
+			}
+			
+			.pc-search-input {
+				padding: 6px 12px;
+				font-size: 13px;
+			}
+			
+			.user-avatar {
+				width: 28px;
+				height: 28px;
+				font-size: 12px;
+			}
+			
+			.auth-btn {
+				padding: 6px 12px;
+				font-size: 12px;
+			}
+			
+			.home-btn {
+				width: 28px;
+				height: 28px;
+				font-size: 12px;
+			}
+			
+			.home-title {
+				font-size: 2.5rem;
+			}
+			
+			.main-search-input {
+				font-size: 16px;
+				padding: 15px;
+			}
+			
+			.webview-container {
+				height: calc(100vh - 50px);
+			}
+			
+			.home-page {
+				padding: 20px;
+			}
+			
+			.fullscreen-content {
+				padding: 20px;
+			}
+			
+			.settings-grid {
+				grid-template-columns: 1fr;
+			}
+			
+			.account-info {
+				flex-direction: column;
+				text-align: center;
+			}
+			
+			.account-actions {
+				justify-content: center;
+			}
+			
+			.user-actions {
+				flex-direction: column;
+			}
+		}
+		
+		@media (max-width: 576px) {
+			.quick-sites {
+				grid-template-columns: repeat(2, 1fr);
+			}
+			
+			.home-title {
+				font-size: 2rem;
+			}
+			
+			.browser-header {
+				flex-wrap: wrap;
+				height: auto;
+				padding: 6px;
+			}
+			
+			.search-container {
+				order: 3;
+				width: 100%;
+				margin-top: 6px;
+			}
+			
+			.theme-options, .language-options {
+				grid-template-columns: 1fr;
+			}
+		}
+	</style>
+</head>
+<body class="theme-silver-white">
+	<!-- 欢迎页面 -->
+	<div class="welcome-page" id="welcome-page">
+		<div class="welcome-header">
+			<div class="logo">FASTER</div>
+			<div class="auth-buttons">
+				<button class="auth-btn" id="login-btn">登录</button>
+				<button class="auth-btn" id="register-btn">注册</button>
+			</div>
+		</div>
+		
+		<div class="welcome-content">
+			<div class="advantages-grid">
+				<div class="advantage-card">
+					<div class="advantage-icon">
+						<i class="fas fa-bolt"></i>
+					</div>
+					<h3 class="advantage-title">极速性能</h3>
+					<p class="advantage-desc">采用最新渲染引擎，网页加载速度提升60%，流畅体验无与伦比</p>
+				</div>
+				
+				<div class="advantage-card">
+					<div class="advantage-icon">
+						<i class="fas fa-shield-alt"></i>
+					</div>
+					<h3 class="advantage-title">安全防护</h3>
+					<p class="advantage-desc">多层安全防护机制，智能识别恶意网站，保护您的隐私和数据安全</p>
+				</div>
+				
+				<div class="advantage-card">
+					<div class="advantage-icon">
+						<i class="fas fa-battery-three-quarters"></i>
+					</div>
+					<h3 class="advantage-title">节能优化</h3>
+					<p class="advantage-desc">智能资源管理，大幅降低CPU和内存占用，延长设备续航时间</p>
+				</div>
+				
+				<div class="advantage-card">
+					<div class="advantage-icon">
+						<i class="fas fa-sync-alt"></i>
+					</div>
+					<h3 class="advantage-title">多设备同步</h3>
+					<p class="advantage-desc">书签、历史记录、设置跨设备同步，随时随地继续浏览</p>
+				</div>
+				
+				<div class="advantage-card">
+					<div class="advantage-icon">
+						<i class="fas fa-expand-arrows-alt"></i>
+					</div>
+					<h3 class="advantage-title">无干扰模式</h3>
+					<p class="advantage-desc">专注阅读和工作，自动屏蔽广告和弹窗，提供纯净浏览体验</p>
+				</div>
+				
+				<div class="advantage-card">
+					<div class="advantage-icon">
+						<i class="fas fa-palette"></i>
+					</div>
+					<h3 class="advantage-title">个性化定制</h3>
+					<p class="advantage-desc">丰富的主题和扩展支持，打造属于您的个性化浏览器</p>
+				</div>
+			</div>
+			
+			<!-- 竖着排列的性能统计 -->
+			<div class="performance-stats">
+				<div class="stat-item">
+					<div class="stat-value">3.2GHz</div>
+					<div class="stat-label">处理速度</div>
+				</div>
+				<div class="stat-item">
+					<div class="stat-value">2.4Gbps</div>
+					<div class="stat-label">网络速度</div>
+				</div>
+				<div class="stat-item">
+					<div class="stat-value">0.8ms</div>
+					<div class="stat-label">响应时间</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<!-- 浏览器主界面 -->
+	<div class="browser-interface" id="browser-interface">
+		<div class="browser-header">
+			<!-- 主题选择器 - 正方形布局 -->
+			<div class="browser-controls">
+				<button class="control-btn silver theme-changer" data-theme="theme-silver-white" title="银白主题"></button>
+				<button class="control-btn black theme-changer" data-theme="theme-black" title="黑色主题"></button>
+				<button class="control-btn white theme-changer" data-theme="theme-pure-white" title="纯白主题"></button>
+				<button class="control-btn gray theme-changer" data-theme="theme-gray" title="灰色主题"></button>
+			</div>
+			
+			<!-- 搜索引擎选择器 -->
+			<div class="search-engine-selector" id="engine-selector">
+				<div class="search-engine-icon" id="current-engine-icon">
+					<i class="fab fa-google"></i>
+				</div>
+				<span>Google</span>
+				<div class="engine-dropdown" id="engine-dropdown">
+					<div class="engine-option" data-engine="google">
+						<i class="fab fa-google"></i>
+						<span>Google</span>
+					</div>
+					<div class="engine-option" data-engine="baidu">
+						<i class="fas fa-paw"></i>
+						<span>百度</span>
+					</div>
+					<div class="engine-option" data-engine="bing">
+						<i class="fab fa-microsoft"></i>
+						<span>Bing</span>
+					</div>
+					<div class="engine-option" data-engine="duckduckgo">
+						<i class="fas fa-search"></i>
+						<span>DuckDuckGo</span>
+					</div>
+				</div>
+			</div>
+			
+			<!-- 顶部搜索框 -->
+			<div class="search-container">
+				<div class="pc-search-box">
+					<input type="text" class="pc-search-input" id="pc-search-input" placeholder="搜索">
+					<button class="pc-search-button" id="pc-search-button">
+						<i class="fas fa-search"></i>
+					</button>
+				</div>
+			</div>
+			
+			<!-- 网络速度指示器 - 缩小版 -->
+			<div class="network-speed">
+				<div class="speed-indicator"></div>
+				<div class="speed-indicator"></div>
+				<div class="speed-indicator"></div>
+				<span>高速</span>
+			</div>
+			
+			<!-- 用户信息和退出 -->
+			<div class="user-info">
+				<button class="home-btn" id="home-btn" title="返回主页">
+					<i class="fas fa-home"></i>
+				</button>
+				<button class="settings-btn" id="settings-btn" title="设置">
+					<i class="fas fa-cog"></i>
+				</button>
+				<div class="user-avatar" id="user-avatar">
+					U
+					<div class="user-badge" id="user-badge" style="display: none;"></div>
+				</div>
+				<button class="auth-btn" id="logout-btn" style="padding: 4px 10px; font-size: 11px;">退出</button>
+			</div>
+		</div>
+		
+		<div class="browser-content">
+			<!-- 主页内容 -->
+			<div class="home-page">
+				<!-- 居中较大FASTER艺术字样 -->
+				<h2 class="home-title">FASTER</h2>
+				
+				<!-- 主搜索框 -->
+				<div class="main-search-container">
+					<div class="main-search-box">
+						<input type="text" class="main-search-input" id="main-search-input" placeholder="搜索或输入网址">
+						<button class="main-search-button" id="main-search-button">
+							<i class="fas fa-search"></i>
+						</button>
+					</div>
+				</div>
+				
+				<!-- 添加喜欢网站 -->
+				<div class="quick-sites" id="quick-sites">
+					<div class="site-item add-site-btn">
+						<div class="site-icon add-site">
+							<i class="fas fa-plus"></i>
+						</div>
+						<div class="site-name">添加网站</div>
+					</div>
+				</div>
+			</div>
+			
+			<div class="webview-container">
+				<iframe class="webview" id="webview" src="about:blank" style="display: none;"></iframe>
+			</div>
+		</div>
+	</div>
+	
+	<!-- 全屏设置界面 -->
+	<div class="fullscreen-ui" id="settings-ui">
+		<div class="fullscreen-header">
+			<button class="back-btn" id="settings-back-btn">
+				<i class="fas fa-arrow-left"></i> 返回
+			</button>
+			<h1 class="fullscreen-title">设置</h1>
+		</div>
+		<div class="fullscreen-content">
+			<div class="settings-grid">
+				<div class="settings-card" data-setting="account">
+					<div class="settings-card-icon">
+						<i class="fas fa-user"></i>
+					</div>
+					<h3 class="settings-card-title">帐户信息</h3>
+					<p class="settings-card-desc">查看和管理您的帐户信息、头像和个性化设置</p>
+				</div>
+				
+				<div class="settings-card" data-setting="history">
+					<div class="settings-card-icon">
+						<i class="fas fa-history"></i>
+					</div>
+					<h3 class="settings-card-title">历史记录</h3>
+					<p class="settings-card-desc">查看和管理您的浏览历史记录，开启无痕模式</p>
+				</div>
+				
+				<div class="settings-card" data-setting="theme">
+					<div class="settings-card-icon">
+						<i class="fas fa-palette"></i>
+					</div>
+					<h3 class="settings-card-title">主题颜色</h3>
+					<p class="settings-card-desc">选择您喜欢的主题颜色，个性化您的浏览体验</p>
+				</div>
+				
+				<div class="settings-card" data-setting="search-engine">
+					<div class="settings-card-icon">
+						<i class="fas fa-search"></i>
+					</div>
+					<h3 class="settings-card-title">搜索引擎</h3>
+					<p class="settings-card-desc">设置默认搜索引擎或添加自定义搜索引擎</p>
+				</div>
+				
+				<div class="settings-card" data-setting="language">
+					<div class="settings-card-icon">
+						<i class="fas fa-globe"></i>
+					</div>
+					<h3 class="settings-card-title">语言</h3>
+					<p class="settings-card-desc">选择您偏好的界面语言</p>
+				</div>
+				
+				<div class="settings-card" data-setting="admin" id="admin-card" style="display: none;">
+					<div class="settings-card-icon">
+						<i class="fas fa-crown"></i>
+					</div>
+					<h3 class="settings-card-title">管理面板</h3>
+					<p class="settings-card-desc">FASTER Owner专属管理功能</p>
+				</div>
+				
+				<div class="settings-card" data-setting="mod-admin" id="mod-admin-card" style="display: none;">
+					<div class="settings-card-icon">
+						<i class="fas fa-shield-alt"></i>
+					</div>
+					<h3 class="settings-card-title">Mod管理</h3>
+					<p class="settings-card-desc">FASTER Mod管理功能</p>
+				</div>
+				
+				<div class="settings-card" data-setting="about">
+					<div class="settings-card-icon">
+						<i class="fas fa-info-circle"></i>
+					</div>
+					<h3 class="settings-card-title">关于FASTER</h3>
+					<p class="settings-card-desc">了解FASTER浏览器的更多信息</p>
+				</div>
+				
+				<div class="settings-card" data-setting="help">
+					<div class="settings-card-icon">
+						<i class="fas fa-question-circle"></i>
+					</div>
+					<h3 class="settings-card-title">帮助与支持</h3>
+					<p class="settings-card-desc">获取使用帮助和解决常见问题</p>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<!-- 全屏帐户信息界面 -->
+	<div class="fullscreen-ui" id="account-ui">
+		<div class="fullscreen-header">
+			<button class="back-btn" id="account-back-btn">
+				<i class="fas fa-arrow-left"></i> 返回
+			</button>
+			<h1 class="fullscreen-title">帐户信息</h1>
+		</div>
+		<div class="fullscreen-content">
+			<div class="account-section">
+				<div class="account-info">
+					<div class="account-avatar-large" id="account-avatar-large">
+						U
+						<div class="avatar-edit">
+							<i class="fas fa-camera"></i>
+						</div>
+					</div>
+					<div class="account-details">
+						<div class="account-name" id="account-name">用户名</div>
+						<div class="account-role" id="account-role">用户</div>
+						<div class="account-bio" id="account-bio">🤫这个人很懒，什么也没有留下🤫
+🤟Donk🤟</div>
+					</div>
+				</div>
+				
+				<div class="account-actions">
+					<button class="action-btn" id="edit-nickname-btn">
+						<i class="fas fa-signature"></i> 修改昵称
+					</button>
+					<button class="action-btn" id="edit-bio-btn">
+						<i class="fas fa-edit"></i> 编辑个性介绍
+					</button>
+					<button class="action-btn" id="change-password-btn">
+						<i class="fas fa-key"></i> 修改密码
+					</button>
+					<button class="action-btn" id="switch-account-btn">
+						<i class="fas fa-sync-alt"></i> 切换帐号
+					</button>
+					<button class="action-btn danger" id="delete-account-btn">
+						<i class="fas fa-trash"></i> 注销当前帐号
+					</button>
+				</div>
+			</div>
+			
+			<div class="account-section">
+				<h3 class="admin-section-title">我的帐号</h3>
+				<div class="accounts-list" id="accounts-list">
+					<!-- 帐号列表将在这里动态生成 -->
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<!-- 全屏管理面板 -->
+	<div class="fullscreen-ui" id="admin-ui">
+		<div class="fullscreen-header">
+			<button class="back-btn" id="admin-back-btn">
+				<i class="fas fa-arrow-left"></i> 返回
+			</button>
+			<h1 class="fullscreen-title">管理面板</h1>
+		</div>
+		<div class="fullscreen-content">
+			<div class="admin-panel">
+				<h3 class="admin-section-title">系统概览</h3>
+				<div class="user-stats">
+					<div class="stat-card">
+						<div class="stat-number" id="total-users">0</div>
+						<div class="stat-label">总用户数</div>
+					</div>
+					<div class="stat-card">
+						<div class="stat-number" id="owner-users">0</div>
+						<div class="stat-label">Owner用户</div>
+					</div>
+					<div class="stat-card">
+						<div class="stat-number" id="mod-users">0</div>
+						<div class="stat-label">Mod用户</div>
+					</div>
+					<div class="stat-card">
+						<div class="stat-number" id="normal-users">0</div>
+						<div class="stat-label">普通用户</div>
+					</div>
+					<div class="stat-card">
+						<div class="stat-number" id="banned-users">0</div>
+						<div class="stat-label">封禁用户</div>
+					</div>
+				</div>
+				
+				<div class="account-actions">
+					<button class="action-btn" id="promote-user-btn">
+						<i class="fas fa-user-plus"></i> 任命Mod
+					</button>
+					<button class="action-btn danger" id="demote-user-btn">
+						<i class="fas fa-user-minus"></i> 撤职Mod
+					</button>
+					<button class="action-btn danger" id="clear-all-users-btn">
+						<i class="fas fa-trash"></i> 清空所有用户数据
+					</button>
+				</div>
+			</div>
+			
+			<div class="admin-panel">
+				<h3 class="admin-section-title">用户管理</h3>
+				<div class="user-list" id="user-list">
+					<!-- 用户列表将在这里动态生成 -->
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<!-- 全屏Mod管理面板 -->
+	<div class="fullscreen-ui" id="mod-admin-ui">
+		<div class="fullscreen-header">
+			<button class="back-btn" id="mod-admin-back-btn">
+				<i class="fas fa-arrow-left"></i> 返回
+			</button>
+			<h1 class="fullscreen-title">Mod管理</h1>
+		</div>
+		<div class="fullscreen-content">
+			<div class="admin-panel">
+				<h3 class="admin-section-title">用户管理</h3>
+				<div class="user-list" id="mod-user-list">
+					<!-- 用户列表将在这里动态生成 -->
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<!-- 全屏历史记录界面 -->
+	<div class="fullscreen-ui" id="history-ui">
+		<div class="fullscreen-header">
+			<button class="back-btn" id="history-back-btn">
+				<i class="fas fa-arrow-left"></i> 返回
+			</button>
+			<h1 class="fullscreen-title">历史记录</h1>
+		</div>
+		<div class="fullscreen-content">
+			<div class="account-section">
+				<div class="account-actions">
+					<button class="action-btn" id="clear-history-btn">清除历史记录</button>
+					<button class="action-btn" id="incognito-mode-btn">
+						<span id="incognito-mode-text">开启无痕模式</span>
+					</button>
+				</div>
+				<div class="history-list" id="history-list">
+					<!-- 历史记录将在这里动态生成 -->
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<!-- 全屏主题设置界面 -->
+	<div class="fullscreen-ui" id="theme-ui">
+		<div class="fullscreen-header">
+			<button class="back-btn" id="theme-back-btn">
+				<i class="fas fa-arrow-left"></i> 返回
+			</button>
+			<h1 class="fullscreen-title">主题颜色</h1>
+		</div>
+		<div class="fullscreen-content">
+			<div class="account-section">
+				<div class="theme-options">
+					<div class="theme-option" data-theme="theme-silver-white">
+						银白主题
+					</div>
+					<div class="theme-option" data-theme="theme-black">
+						黑色主题
+					</div>
+					<div class="theme-option" data-theme="theme-pure-white">
+						纯白主题
+					</div>
+					<div class="theme-option" data-theme="theme-gray">
+						灰色主题
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<!-- 全屏搜索引擎设置界面 -->
+	<div class="fullscreen-ui" id="search-engine-ui">
+		<div class="fullscreen-header">
+			<button class="back-btn" id="search-engine-back-btn">
+				<i class="fas fa-arrow-left"></i> 返回
+			</button>
+			<h1 class="fullscreen-title">搜索引擎</h1>
+		</div>
+		<div class="fullscreen-content">
+			<div class="account-section">
+				<h3 class="admin-section-title">选择搜索引擎</h3>
+				<div class="language-options" id="search-engine-options">
+					<!-- 搜索引擎选项将在这里动态生成 -->
+				</div>
+				<div style="margin-top: 20px;">
+					<h3 class="admin-section-title">自定义搜索引擎</h3>
+					<input type="text" class="form-input" id="custom-engine-input" placeholder="输入搜索引擎URL，使用{query}作为搜索词占位符">
+					<button class="action-btn" id="add-custom-engine-btn" style="margin-top: 10px;">添加自定义搜索引擎</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<!-- 全屏语言设置界面 -->
+	<div class="fullscreen-ui" id="language-ui">
+		<div class="fullscreen-header">
+			<button class="back-btn" id="language-back-btn">
+				<i class="fas fa-arrow-left"></i> 返回
+			</button>
+			<h1 class="fullscreen-title">语言设置</h1>
+		</div>
+		<div class="fullscreen-content">
+			<div class="account-section">
+				<div class="language-options">
+					<div class="language-option" data-lang="zh-CN">
+						简体中文
+					</div>
+					<div class="language-option" data-lang="zh-TW">
+						繁體中文
+					</div>
+					<div class="language-option" data-lang="en">
+						English
+					</div>
+					<div class="language-option" data-lang="ja">
+						日本語
+					</div>
+					<div class="language-option" data-lang="ko">
+						한국어
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<!-- 全屏关于界面 -->
+	<div class="fullscreen-ui" id="about-ui">
+		<div class="fullscreen-header">
+			<button class="back-btn" id="about-back-btn">
+				<i class="fas fa-arrow-left"></i> 返回
+			</button>
+			<h1 class="fullscreen-title">关于FASTER</h1>
+		</div>
+		<div class="fullscreen-content">
+			<div class="account-section">
+				<p>此浏览器为Deepseek（AI）制作，身为使用者的您们可以提建议至GorkGG@outlook.com！感谢您们的使用！</p>
+				<p style="text-align: right; margin-top: 20px;">--FASTER Group</p>
+			</div>
+		</div>
+	</div>
+	
+	<!-- 全屏帮助界面 -->
+	<div class="fullscreen-ui" id="help-ui">
+		<div class="fullscreen-header">
+			<button class="back-btn" id="help-back-btn">
+				<i class="fas fa-arrow-left"></i> 返回
+			</button>
+			<h1 class="fullscreen-title">帮助与支持</h1>
+		</div>
+		<div class="fullscreen-content">
+			<div class="account-section">
+				<h3 class="admin-section-title">无法打开部分网站？</h3>
+				<p>此浏览器技术有限，部分安全性能高的网站会拒绝我们的请求！请求谅解！</p>
+				
+				<h3 class="admin-section-title" style="margin-top: 20px;">其它问题？</h3>
+				<p>联系我们：GorkGG@outlook.com</p>
+			</div>
+		</div>
+	</div>
+	
+	<!-- 全屏图片展示 -->
+	<div class="fullscreen-image" id="fullscreen-image">
+		<button class="image-back-btn" id="image-back-btn">
+			<i class="fas fa-arrow-left"></i> Back
+		</button>
+		<img src="" id="fullscreen-image-content" alt="">
+	</div>
+	
+	<!-- 认证模态框 -->
+	<div class="auth-modal" id="auth-modal">
+		<div class="auth-container">
+			<div class="auth-header">
+				<h2 class="auth-title">FASTER</h2>
+				<p class="auth-subtitle">登录或注册账户</p>
+			</div>
+			
+			<div class="auth-tabs">
+				<div class="auth-tab active" data-tab="login">登录</div>
+				<div class="auth-tab" data-tab="register">注册</div>
+			</div>
+			
+			<!-- 登录表单 -->
+			<div class="auth-form" id="login-form">
+				<div class="form-group">
+					<label class="form-label">用户名/邮箱</label>
+					<input type="text" class="form-input" id="login-username" placeholder="请输入用户名或邮箱">
+					<div class="error-message" id="login-username-error"></div>
+				</div>
+				
+				<div class="form-group">
+					<label class="form-label">密码</label>
+					<input type="password" class="form-input" id="login-password" placeholder="请输入密码">
+					<div class="error-message" id="login-password-error"></div>
+				</div>
+				
+				<div class="captcha-container">
+					<div class="captcha-box" id="captcha-text">A1B2</div>
+					<button class="refresh-captcha" id="refresh-captcha">
+						<i class="fas fa-redo"></i>
+					</button>
+				</div>
+				
+				<div class="form-group">
+					<label class="form-label">验证码</label>
+					<input type="text" class="form-input" id="login-captcha" placeholder="请输入上方验证码">
+					<div class="error-message" id="login-captcha-error"></div>
+				</div>
+				
+				<button class="auth-button" id="login-submit">登录</button>
+			</div>
+			
+			<!-- 注册表单 -->
+			<div class="auth-form" id="register-form" style="display: none;">
+				<div class="form-group">
+					<label class="form-label">用户名</label>
+					<input type="text" class="form-input" id="register-username" placeholder="请输入用户名">
+					<div class="error-message" id="register-username-error"></div>
+				</div>
+				
+				<div class="form-group">
+					<label class="form-label">邮箱 <span style="color: var(--accent-color); font-size: 0.9rem;">(选填)</span></label>
+					<input type="email" class="form-input" id="register-email" placeholder="请输入邮箱 (选填)">
+					<div class="error-message" id="register-email-error"></div>
+				</div>
+				
+				<div class="form-group">
+					<label class="form-label">姓</label>
+					<input type="text" class="form-input" id="register-lastname" placeholder="请输入姓">
+					<div class="error-message" id="register-lastname-error"></div>
+				</div>
+				
+				<div class="form-group">
+					<label class="form-label">身份</label>
+					<select class="form-input" id="register-role">
+						<option value="">请选择身份</option>
+						<option value="学生">学生</option>
+						<option value="老师">老师</option>
+						<option value="工作者">工作者</option>
+						<option value="Faster Owner">Faster Owner</option>
+						<option value="Faster Mod">Faster Mod</option>
+						<option value="无业人员">无业人员</option>
+						<option value="儿童">儿童</option>
+						<option value="其他">其他</option>
+					</select>
+					<div class="error-message" id="register-role-error"></div>
+				</div>
+				
+				<div class="form-group" id="owner-password-group" style="display: none;">
+					<label class="form-label">Owner 密码</label>
+					<input type="password" class="form-input" id="owner-password" placeholder="请输入FASTER Owner密码">
+					<div class="error-message" id="owner-password-error"></div>
+				</div>
+				
+				<div class="form-group" id="mod-password-group" style="display: none;">
+					<label class="form-label">Mod 密码</label>
+					<input type="password" class="form-input" id="mod-password" placeholder="请输入FASTER Mod密码">
+					<div class="error-message" id="mod-password-error"></div>
+				</div>
+				
+				<div class="form-group">
+					<label class="form-label">密码</label>
+					<input type="password" class="form-input" id="register-password" placeholder="请输入密码">
+					<div class="error-message" id="register-password-error"></div>
+				</div>
+				
+				<div class="form-group">
+					<label class="form-label">确认密码</label>
+					<input type="password" class="form-input" id="register-confirm-password" placeholder="请再次输入密码">
+					<div class="error-message" id="register-confirm-password-error"></div>
+				</div>
+				
+				<div class="captcha-container">
+					<div class="captcha-box" id="register-captcha-text">C3D4</div>
+					<button class="refresh-captcha" id="register-refresh-captcha">
+						<i class="fas fa-redo"></i>
+					</button>
+				</div>
+				
+				<div class="form-group">
+					<label class="form-label">验证码</label>
+					<input type="text" class="form-input" id="register-captcha" placeholder="请输入上方验证码">
+					<div class="error-message" id="register-captcha-error"></div>
+				</div>
+				
+				<button class="auth-button" id="register-submit">注册</button>
+			</div>
+			
+			<div class="auth-footer">
+				<p class="contact-info">联系我们: <a href="mailto:GorkGG@outlook.com" class="contact-email">GorkGG@outlook.com</a></p>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		document.addEventListener('DOMContentLoaded', function() {
+			// DOM元素
+			const welcomePage = document.getElementById('welcome-page');
+			const browserInterface = document.getElementById('browser-interface');
+			const authModal = document.getElementById('auth-modal');
+			const settingsBtn = document.getElementById('settings-btn');
+			const userAvatar = document.getElementById('user-avatar');
+			const userBadge = document.getElementById('user-badge');
+			const loginBtn = document.getElementById('login-btn');
+			const registerBtn = document.getElementById('register-btn');
+			const logoutBtn = document.getElementById('logout-btn');
+			const homeBtn = document.getElementById('home-btn');
+			const pcSearchInput = document.getElementById('pc-search-input');
+			const pcSearchButton = document.getElementById('pc-search-button');
+			const mainSearchInput = document.getElementById('main-search-input');
+			const mainSearchButton = document.getElementById('main-search-button');
+			const webview = document.getElementById('webview');
+			const homePage = document.querySelector('.home-page');
+			const engineSelector = document.getElementById('engine-selector');
+			const engineDropdown = document.getElementById('engine-dropdown');
+			const currentEngineIcon = document.getElementById('current-engine-icon');
+			const engineSelectorText = engineSelector.querySelector('span');
+			const themeChangers = document.querySelectorAll('.theme-changer');
+			const authTabs = document.querySelectorAll('.auth-tab');
+			const loginForm = document.getElementById('login-form');
+			const registerForm = document.getElementById('register-form');
+			const loginSubmit = document.getElementById('login-submit');
+			const registerSubmit = document.getElementById('register-submit');
+			const refreshCaptcha = document.getElementById('refresh-captcha');
+			const registerRefreshCaptcha = document.getElementById('register-refresh-captcha');
+			const captchaText = document.getElementById('captcha-text');
+			const registerCaptchaText = document.getElementById('register-captcha-text');
+			const roleSelect = document.getElementById('register-role');
+			const ownerPasswordGroup = document.getElementById('owner-password-group');
+			const modPasswordGroup = document.getElementById('mod-password-group');
+			
+			// 全屏UI元素
+			const settingsUI = document.getElementById('settings-ui');
+			const accountUI = document.getElementById('account-ui');
+			const adminUI = document.getElementById('admin-ui');
+			const modAdminUI = document.getElementById('mod-admin-ui');
+			const historyUI = document.getElementById('history-ui');
+			const themeUI = document.getElementById('theme-ui');
+			const searchEngineUI = document.getElementById('search-engine-ui');
+			const languageUI = document.getElementById('language-ui');
+			const aboutUI = document.getElementById('about-ui');
+			const helpUI = document.getElementById('help-ui');
+			const fullscreenImage = document.getElementById('fullscreen-image');
+			const fullscreenImageContent = document.getElementById('fullscreen-image-content');
+			const imageBackBtn = document.getElementById('image-back-btn');
+			
+			const settingsBackBtn = document.getElementById('settings-back-btn');
+			const accountBackBtn = document.getElementById('account-back-btn');
+			const adminBackBtn = document.getElementById('admin-back-btn');
+			const modAdminBackBtn = document.getElementById('mod-admin-back-btn');
+			const historyBackBtn = document.getElementById('history-back-btn');
+			const themeBackBtn = document.getElementById('theme-back-btn');
+			const searchEngineBackBtn = document.getElementById('search-engine-back-btn');
+			const languageBackBtn = document.getElementById('language-back-btn');
+			const aboutBackBtn = document.getElementById('about-back-btn');
+			const helpBackBtn = document.getElementById('help-back-btn');
+			
+			const settingsCards = document.querySelectorAll('.settings-card');
+			const adminCard = document.getElementById('admin-card');
+			const modAdminCard = document.getElementById('mod-admin-card');
+			const incognitoModeText = document.getElementById('incognito-mode-text');
+			const searchEngineOptions = document.getElementById('search-engine-options');
+			
+			// 常量
+			const OWNER_PASSWORD = "FASTER_STAR#DarkStar_02";
+			const MOD_PASSWORD = "FASTER_MOD&Admin_GG";
+			const SUPER_OWNER_USERNAME = "FASTER STAR";
+			const SUPER_OWNER_LASTNAME = "张";
+			const SUPER_OWNER_EMAIL = "GorkGG@outlook.com";
+			const SUPER_OWNER_PASSWORD = "bloxdio12345";
+			const SUPER_CAPTCHA = "bloxd.io";
+			
+			// 用户数据存储
+			let users = JSON.parse(localStorage.getItem('fasterUsers')) || [];
+			let userSites = JSON.parse(localStorage.getItem('fasterUserSites')) || {};
+			let currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+			let userAvatars = JSON.parse(localStorage.getItem('fasterUserAvatars')) || {};
+			let userBios = JSON.parse(localStorage.getItem('fasterUserBios')) || {};
+			let userNicknames = JSON.parse(localStorage.getItem('fasterUserNicknames')) || {};
+			let browsingHistory = JSON.parse(localStorage.getItem('fasterBrowsingHistory')) || {};
+			let bannedUsers = JSON.parse(localStorage.getItem('fasterBannedUsers')) || [];
+			let currentEngine = localStorage.getItem('fasterCurrentEngine') || 'google';
+			let currentTheme = localStorage.getItem('fasterTheme') || 'theme-silver-white';
+			let currentLanguage = localStorage.getItem('fasterLanguage') || 'zh-CN';
+			let incognitoMode = localStorage.getItem('fasterIncognitoMode') === 'true';
+
+			// 搜索引擎配置
+			const searchEngines = {
+				google: {
+					icon: '<i class="fab fa-google"></i>',
+					name: 'Google',
+					url: function(query) {
+						return 'https://www.google.com/search?q=' + encodeURIComponent(query);
+					}
+				},
+				baidu: {
+					icon: '<i class="fas fa-paw"></i>',
+					name: '百度',
+					url: function(query) {
+						return 'https://www.baidu.com/s?wd=' + encodeURIComponent(query);
+					}
+				},
+				bing: {
+					icon: '<i class="fab fa-microsoft"></i>',
+					name: 'Bing',
+					url: function(query) {
+						return 'https://www.bing.com/search?q=' + encodeURIComponent(query);
+					}
+				},
+				duckduckgo: {
+					icon: '<i class="fas fa-search"></i>',
+					name: 'DuckDuckGo',
+					url: function(query) {
+						return 'https://duckduckgo.com/?q=' + encodeURIComponent(query);
+					}
+				}
+			};
+
+			// 初始化优点框动画
+			function initAdvantageAnimations() {
+				const advantageCards = document.querySelectorAll('.advantage-card');
+				advantageCards.forEach((card, index) => {
+					setTimeout(() => {
+						card.classList.add('visible');
+					}, index * 200);
+				});
+			}
+			
+			// 初始化界面
+			function initializeInterface() {
+				// 设置当前主题
+				document.body.className = currentTheme;
+				
+				// 设置当前搜索引擎
+				currentEngineIcon.innerHTML = searchEngines[currentEngine].icon;
+				engineSelectorText.textContent = searchEngines[currentEngine].name;
+				
+				// 更新无痕模式按钮
+				updateIncognitoButton();
+				
+				// 如果已登录，更新用户界面
+				if (currentUser) {
+					updateUserInterface();
+				}
+				
+				// 初始化主题选项
+				initThemeOptions();
+				
+				// 初始化搜索引擎选项
+				initSearchEngineOptions();
+			}
+
+			// 初始化主题选项
+			function initThemeOptions() {
+				const themeOptions = themeUI.querySelectorAll('.theme-option');
+				themeOptions.forEach(option => {
+					option.classList.remove('active');
+					if (option.getAttribute('data-theme') === currentTheme) {
+						option.classList.add('active');
+					}
+				});
+			}
+
+			// 初始化搜索引擎选项
+			function initSearchEngineOptions() {
+				let html = '';
+				for (const engine in searchEngines) {
+					html += `
+						<div class="language-option ${currentEngine === engine ? 'active' : ''}" data-engine="${engine}">
+							${searchEngines[engine].name}
+						</div>
+					`;
+				}
+				searchEngineOptions.innerHTML = html;
+			}
+
+			// 更新无痕模式按钮
+			function updateIncognitoButton() {
+				if (incognitoModeText) {
+					incognitoModeText.textContent = incognitoMode ? '关闭无痕模式' : '开启无痕模式';
+					const btn = document.getElementById('incognito-mode-btn');
+					if (btn) {
+						btn.className = incognitoMode ? 'action-btn danger' : 'action-btn';
+					}
+				}
+			}
+
+			// 生成随机验证码
+			function generateCaptcha() {
+				const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+				let captcha = '';
+				for (let i = 0; i < 4; i++) {
+					captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+				}
+				return captcha;
+			}
+			
+			// 初始化验证码
+			captchaText.textContent = generateCaptcha();
+			registerCaptchaText.textContent = generateCaptcha();
+			
+			// 刷新验证码
+			refreshCaptcha.addEventListener('click', function() {
+				captchaText.textContent = generateCaptcha();
+			});
+			
+			registerRefreshCaptcha.addEventListener('click', function() {
+				registerCaptchaText.textContent = generateCaptcha();
+			});
+			
+			// 身份选择事件
+			roleSelect.addEventListener('change', function() {
+				const role = this.value;
+				ownerPasswordGroup.style.display = role === 'Faster Owner' ? 'block' : 'none';
+				modPasswordGroup.style.display = role === 'Faster Mod' ? 'block' : 'none';
+			});
+			
+			// 显示认证模态框
+			loginBtn.addEventListener('click', function() {
+				authModal.style.display = 'flex';
+				// 默认显示登录表单
+				authTabs[0].click();
+			});
+			
+			registerBtn.addEventListener('click', function() {
+				authModal.style.display = 'flex';
+				// 显示注册表单
+				authTabs[1].click();
+			});
+			
+			// 切换认证标签
+			authTabs.forEach(tab => {
+				tab.addEventListener('click', function() {
+					const tabName = this.getAttribute('data-tab');
+					
+					// 更新活跃标签
+					authTabs.forEach(t => t.classList.remove('active'));
+					this.classList.add('active');
+					
+					// 显示对应表单
+					if (tabName === 'login') {
+						loginForm.style.display = 'block';
+						registerForm.style.display = 'none';
+					} else {
+						loginForm.style.display = 'none';
+						registerForm.style.display = 'block';
+					}
+				});
+			});
+			
+			// 关闭认证模态框
+			authModal.addEventListener('click', function(e) {
+				if (e.target === authModal) {
+					authModal.style.display = 'none';
+					clearErrors();
+				}
+			});
+			
+			// 清除错误信息
+			function clearErrors() {
+				document.querySelectorAll('.error-message').forEach(el => {
+					el.style.display = 'none';
+					el.textContent = '';
+				});
+			}
+			
+			// 检查用户名是否已存在
+			function isUsernameTaken(username) {
+				return users.some(user => user.username === username);
+			}
+			
+			// 检查邮箱是否已存在
+			function isEmailTaken(email) {
+				return users.some(user => user.email === email);
+			}
+			
+			// 检查用户是否被封禁
+			function isUserBanned(username, email) {
+				return bannedUsers.some(user => user.username === username || user.email === email);
+			}
+			
+			// 登录提交
+			loginSubmit.addEventListener('click', function() {
+				clearErrors();
+				
+				const username = document.getElementById('login-username').value.trim();
+				const password = document.getElementById('login-password').value.trim();
+				const captcha = document.getElementById('login-captcha').value.trim();
+				
+				let hasError = false;
+				
+				if (!username) {
+					document.getElementById('login-username-error').textContent = '请输入用户名或邮箱';
+					document.getElementById('login-username-error').style.display = 'block';
+					hasError = true;
+				}
+				
+				if (!password) {
+					document.getElementById('login-password-error').textContent = '请输入密码';
+					document.getElementById('login-password-error').style.display = 'block';
+					hasError = true;
+				}
+				
+				// 检查是否为Super Owner
+				const isSuperOwner = (username === SUPER_OWNER_USERNAME || username === SUPER_OWNER_EMAIL) && 
+								   password === SUPER_OWNER_PASSWORD;
+				
+				if (!captcha) {
+					document.getElementById('login-captcha-error').textContent = '请输入验证码';
+					document.getElementById('login-captcha-error').style.display = 'block';
+					hasError = true;
+				} else if (!isSuperOwner && captcha !== captchaText.textContent) {
+					document.getElementById('login-captcha-error').textContent = '验证码错误';
+					document.getElementById('login-captcha-error').style.display = 'block';
+					captchaText.textContent = generateCaptcha();
+					hasError = true;
+				} else if (isSuperOwner && captcha !== SUPER_CAPTCHA) {
+					document.getElementById('login-captcha-error').textContent = 'Super验证码错误';
+					document.getElementById('login-captcha-error').style.display = 'block';
+					hasError = true;
+				}
+				
+				if (hasError) return;
+				
+				// 检查是否被封禁
+				if (isUserBanned(username, username)) {
+					document.getElementById('login-username-error').textContent = '此账户已被封禁';
+					document.getElementById('login-username-error').style.display = 'block';
+					return;
+				}
+				
+				// 检查是否为超级Owner
+				if (isSuperOwner) {
+					// 创建或更新超级Owner账户
+					let superOwner = users.find(u => u.username === SUPER_OWNER_USERNAME);
+					if (!superOwner) {
+						superOwner = {
+							id: Date.now().toString(),
+							username: SUPER_OWNER_USERNAME,
+							email: SUPER_OWNER_EMAIL,
+							lastname: SUPER_OWNER_LASTNAME,
+							role: 'Faster Owner',
+							password: SUPER_OWNER_PASSWORD,
+							createdAt: new Date().toISOString()
+						};
+						users.push(superOwner);
+						localStorage.setItem('fasterUsers', JSON.stringify(users));
+					}
+					
+					currentUser = superOwner;
+					sessionStorage.setItem('currentUser', JSON.stringify(superOwner));
+					authModal.style.display = 'none';
+					welcomePage.style.display = 'none';
+					browserInterface.style.display = 'flex';
+					updateUserInterface();
+					alert('欢迎回来，FASTER STAR！');
+					return;
+				}
+				
+				// 普通用户登录
+				const user = users.find(u => 
+					(u.username === username || u.email === username) && 
+					u.password === password
+				);
+				
+				if (!user) {
+					document.getElementById('login-username-error').textContent = '用户名或密码错误';
+					document.getElementById('login-username-error').style.display = 'block';
+					return;
+				}
+				
+				// 登录成功
+				authModal.style.display = 'none';
+				welcomePage.style.display = 'none';
+				browserInterface.style.display = 'flex';
+				
+				currentUser = user;
+				sessionStorage.setItem('currentUser', JSON.stringify(user));
+				updateUserInterface();
+				
+				// 加载用户网站
+				loadUserSites();
+			});
+			
+			// 注册提交
+			registerSubmit.addEventListener('click', function() {
+				clearErrors();
+				
+				const username = document.getElementById('register-username').value.trim();
+				const email = document.getElementById('register-email').value.trim();
+				const lastname = document.getElementById('register-lastname').value.trim();
+				const role = document.getElementById('register-role').value;
+				const ownerPassword = document.getElementById('owner-password').value;
+				const modPassword = document.getElementById('mod-password').value;
+				const password = document.getElementById('register-password').value.trim();
+				const confirmPassword = document.getElementById('register-confirm-password').value.trim();
+				const captcha = document.getElementById('register-captcha').value.trim();
+				
+				let hasError = false;
+				
+				if (!username) {
+					document.getElementById('register-username-error').textContent = '请输入用户名';
+					document.getElementById('register-username-error').style.display = 'block';
+					hasError = true;
+				} else if (isUsernameTaken(username)) {
+					document.getElementById('register-username-error').textContent = '用户名已存在';
+					document.getElementById('register-username-error').style.display = 'block';
+					hasError = true;
+				}
+				
+				// 邮箱现在是选填的，所以不需要检查是否为空
+				if (email && isEmailTaken(email)) {
+					document.getElementById('register-email-error').textContent = '邮箱已存在';
+					document.getElementById('register-email-error').style.display = 'block';
+					hasError = true;
+				}
+				
+				if (!lastname) {
+					document.getElementById('register-lastname-error').textContent = '请输入姓';
+					document.getElementById('register-lastname-error').style.display = 'block';
+					hasError = true;
+				}
+				
+				if (!role) {
+					document.getElementById('register-role-error').textContent = '请选择身份';
+					document.getElementById('register-role-error').style.display = 'block';
+					hasError = true;
+				}
+				
+				if (role === 'Faster Owner' && ownerPassword !== OWNER_PASSWORD) {
+					document.getElementById('owner-password-error').textContent = 'Owner密码错误';
+					document.getElementById('owner-password-error').style.display = 'block';
+					hasError = true;
+				}
+				
+				if (role === 'Faster Mod' && modPassword !== MOD_PASSWORD) {
+					document.getElementById('mod-password-error').textContent = 'Mod密码错误';
+					document.getElementById('mod-password-error').style.display = 'block';
+					hasError = true;
+				}
+				
+				if (!password) {
+					document.getElementById('register-password-error').textContent = '请输入密码';
+					document.getElementById('register-password-error').style.display = 'block';
+					hasError = true;
+				} else if (password.length < 6) {
+					document.getElementById('register-password-error').textContent = '密码长度至少6位';
+					document.getElementById('register-password-error').style.display = 'block';
+					hasError = true;
+				}
+				
+				if (!confirmPassword) {
+					document.getElementById('register-confirm-password-error').textContent = '请确认密码';
+					document.getElementById('register-confirm-password-error').style.display = 'block';
+					hasError = true;
+				} else if (password !== confirmPassword) {
+					document.getElementById('register-confirm-password-error').textContent = '两次输入的密码不一致';
+					document.getElementById('register-confirm-password-error').style.display = 'block';
+					hasError = true;
+				}
+				
+				// 检查是否为Super Owner注册
+				const isSuperOwner = username === SUPER_OWNER_USERNAME && 
+								   lastname === SUPER_OWNER_LASTNAME && 
+								   email === SUPER_OWNER_EMAIL && 
+								   password === SUPER_OWNER_PASSWORD;
+				
+				if (!captcha) {
+					document.getElementById('register-captcha-error').textContent = '请输入验证码';
+					document.getElementById('register-captcha-error').style.display = 'block';
+					hasError = true;
+				} else if (!isSuperOwner && captcha !== registerCaptchaText.textContent) {
+					document.getElementById('register-captcha-error').textContent = '验证码错误';
+					document.getElementById('register-captcha-error').style.display = 'block';
+					registerCaptchaText.textContent = generateCaptcha();
+					hasError = true;
+				} else if (isSuperOwner && captcha !== SUPER_CAPTCHA) {
+					document.getElementById('register-captcha-error').textContent = 'Super验证码错误';
+					document.getElementById('register-captcha-error').style.display = 'block';
+					hasError = true;
+				}
+				
+				// 检查是否被封禁
+				if (isUserBanned(username, email)) {
+					document.getElementById('register-username-error').textContent = '此账户已被封禁';
+					document.getElementById('register-username-error').style.display = 'block';
+					hasError = true;
+				}
+				
+				if (hasError) return;
+				
+				// 检查是否为超级Owner
+				let finalRole = role;
+				if (isSuperOwner) {
+					finalRole = 'Faster Owner';
+				}
+				
+				// 创建新用户
+				const newUser = {
+					id: Date.now().toString(),
+					username: username,
+					email: email,
+					lastname: lastname,
+					role: finalRole,
+					password: password,
+					createdAt: new Date().toISOString()
+				};
+				
+				// 保存用户
+				users.push(newUser);
+				localStorage.setItem('fasterUsers', JSON.stringify(users));
+				
+				// 注册成功
+				authModal.style.display = 'none';
+				welcomePage.style.display = 'none';
+				browserInterface.style.display = 'flex';
+				
+				currentUser = newUser;
+				sessionStorage.setItem('currentUser', JSON.stringify(newUser));
+				updateUserInterface();
+				
+				// 加载用户网站
+				loadUserSites();
+			});
+
+			// 显示设置界面
+			settingsBtn.addEventListener('click', function() {
+				settingsUI.style.display = 'flex';
+				browserInterface.style.display = 'none';
+			});
+
+			// 用户头像点击事件 - Owner进入管理界面，其他用户进入帐户信息
+			userAvatar.addEventListener('click', function() {
+				if (currentUser) {
+					if (currentUser.role === 'Faster Owner') {
+						showAdminUI();
+					} else if (currentUser.role === 'Faster Mod') {
+						showModAdminUI();
+					} else {
+						showAccountUI();
+					}
+				}
+			});
+
+			// 修复返回按钮事件监听器
+			function setupBackButtons() {
+				// 设置界面返回按钮
+				settingsBackBtn.addEventListener('click', function() {
+					settingsUI.style.display = 'none';
+					browserInterface.style.display = 'flex';
+				});
+
+				// 帐户信息返回按钮
+				accountBackBtn.addEventListener('click', function() {
+					accountUI.style.display = 'none';
+					settingsUI.style.display = 'flex';
+				});
+
+				// 管理面板返回按钮
+				adminBackBtn.addEventListener('click', function() {
+					adminUI.style.display = 'none';
+					settingsUI.style.display = 'flex';
+				});
+
+				// Mod管理返回按钮
+				modAdminBackBtn.addEventListener('click', function() {
+					modAdminUI.style.display = 'none';
+					settingsUI.style.display = 'flex';
+				});
+
+				// 历史记录返回按钮
+				historyBackBtn.addEventListener('click', function() {
+					historyUI.style.display = 'none';
+					settingsUI.style.display = 'flex';
+				});
+
+				// 主题设置返回按钮
+				themeBackBtn.addEventListener('click', function() {
+					themeUI.style.display = 'none';
+					settingsUI.style.display = 'flex';
+				});
+
+				// 搜索引擎设置返回按钮
+				searchEngineBackBtn.addEventListener('click', function() {
+					searchEngineUI.style.display = 'none';
+					settingsUI.style.display = 'flex';
+				});
+
+				// 语言设置返回按钮
+				languageBackBtn.addEventListener('click', function() {
+					languageUI.style.display = 'none';
+					settingsUI.style.display = 'flex';
+				});
+
+				// 关于返回按钮
+				aboutBackBtn.addEventListener('click', function() {
+					aboutUI.style.display = 'none';
+					settingsUI.style.display = 'flex';
+				});
+
+				// 帮助返回按钮
+				helpBackBtn.addEventListener('click', function() {
+					helpUI.style.display = 'none';
+					settingsUI.style.display = 'flex';
+				});
+
+				// 全屏图片返回按钮
+				imageBackBtn.addEventListener('click', function() {
+					fullscreenImage.style.display = 'none';
+					browserInterface.style.display = 'flex';
+				});
+			}
+
+			// 设置卡片点击事件
+			settingsCards.forEach(card => {
+				card.addEventListener('click', function() {
+					const setting = this.getAttribute('data-setting');
+					
+					switch(setting) {
+						case 'account':
+							showAccountUI();
+							break;
+						case 'admin':
+							showAdminUI();
+							break;
+						case 'mod-admin':
+							showModAdminUI();
+							break;
+						case 'history':
+							showHistoryUI();
+							break;
+						case 'theme':
+							showThemeUI();
+							break;
+						case 'search-engine':
+							showSearchEngineUI();
+							break;
+						case 'language':
+							showLanguageUI();
+							break;
+						case 'about':
+							showAboutUI();
+							break;
+						case 'help':
+							showHelpUI();
+							break;
+					}
+				});
+			});
+
+			// 显示帐户信息界面
+			function showAccountUI() {
+				if (!currentUser) return;
+				
+				accountUI.style.display = 'flex';
+				settingsUI.style.display = 'none';
+				
+				// 根据用户角色应用不同的全屏背景
+				accountUI.classList.remove('owner-background', 'super-owner-background', 'mod-background');
+				if (currentUser.role === 'Faster Owner') {
+					if (currentUser.username === SUPER_OWNER_USERNAME) {
+						accountUI.classList.add('super-owner-background');
+					} else {
+						accountUI.classList.add('owner-background');
+					}
+				} else if (currentUser.role === 'Faster Mod') {
+					accountUI.classList.add('mod-background');
+				}
+				
+				// 更新帐户信息
+				const avatar = userAvatars[currentUser.id] || '';
+				const bio = userBios[currentUser.id] || '🤫这个人很懒，什么也没有留下🤫\n🤟Donk🤟';
+				const nickname = userNicknames[currentUser.id] || currentUser.username;
+				
+				document.getElementById('account-name').textContent = nickname;
+				document.getElementById('account-role').textContent = currentUser.role;
+				document.getElementById('account-bio').textContent = bio;
+				
+				const accountAvatar = document.getElementById('account-avatar-large');
+				if (avatar) {
+					accountAvatar.style.backgroundImage = `url(${avatar})`;
+					accountAvatar.innerHTML = '<div class="avatar-edit"><i class="fas fa-camera"></i></div>';
+				} else {
+					accountAvatar.style.backgroundImage = '';
+					accountAvatar.innerHTML = currentUser.lastname.charAt(0).toUpperCase() + 
+						'<div class="avatar-edit"><i class="fas fa-camera"></i></div>';
+				}
+				
+				// 绑定事件
+				accountAvatar.addEventListener('click', changeAvatar);
+				document.getElementById('edit-nickname-btn').addEventListener('click', editNickname);
+				document.getElementById('edit-bio-btn').addEventListener('click', editBio);
+				document.getElementById('change-password-btn').addEventListener('click', changePassword);
+				document.getElementById('switch-account-btn').addEventListener('click', switchAccount);
+				document.getElementById('delete-account-btn').addEventListener('click', deleteAccount);
+				
+				// 加载帐号列表
+				loadAccountsList();
+			}
+
+			// 显示管理界面
+			function showAdminUI() {
+				if (!currentUser || currentUser.role !== 'Faster Owner') return;
+				
+				adminUI.style.display = 'flex';
+				settingsUI.style.display = 'none';
+				
+				// 应用Super Owner背景
+				adminUI.classList.remove('owner-background', 'super-owner-background', 'mod-background');
+				if (currentUser.username === SUPER_OWNER_USERNAME) {
+					adminUI.classList.add('super-owner-background');
+				} else {
+					adminUI.classList.add('owner-background');
+				}
+				
+				// 更新统计信息
+				updateAdminStats();
+				
+				// 加载用户列表
+				loadUserList();
+				
+				// 绑定事件
+				document.getElementById('promote-user-btn').addEventListener('click', promoteUser);
+				document.getElementById('demote-user-btn').addEventListener('click', demoteUser);
+				document.getElementById('clear-all-users-btn').addEventListener('click', clearAllUsers);
+			}
+
+			// 显示Mod管理界面
+			function showModAdminUI() {
+				if (!currentUser || currentUser.role !== 'Faster Mod') return;
+				
+				modAdminUI.style.display = 'flex';
+				settingsUI.style.display = 'none';
+				
+				// 应用Mod背景
+				modAdminUI.classList.remove('owner-background', 'super-owner-background', 'mod-background');
+				modAdminUI.classList.add('mod-background');
+				
+				// 加载用户列表（只显示普通用户）
+				loadModUserList();
+			}
+
+			// 显示历史记录界面
+			function showHistoryUI() {
+				historyUI.style.display = 'flex';
+				settingsUI.style.display = 'none';
+				
+				// 加载历史记录
+				loadHistory();
+				
+				// 绑定事件
+				document.getElementById('clear-history-btn').addEventListener('click', clearHistory);
+				document.getElementById('incognito-mode-btn').addEventListener('click', toggleIncognitoMode);
+			}
+
+			// 显示主题设置界面
+			function showThemeUI() {
+				themeUI.style.display = 'flex';
+				settingsUI.style.display = 'none';
+				
+				// 绑定主题选择事件
+				document.querySelectorAll('.theme-option').forEach(option => {
+					option.addEventListener('click', function() {
+						const theme = this.getAttribute('data-theme');
+						changeTheme(theme);
+					});
+				});
+			}
+
+			// 显示搜索引擎设置界面
+			function showSearchEngineUI() {
+				searchEngineUI.style.display = 'flex';
+				settingsUI.style.display = 'none';
+				
+				// 绑定搜索引擎选择事件
+				document.querySelectorAll('.language-option[data-engine]').forEach(option => {
+					option.addEventListener('click', function() {
+						const engine = this.getAttribute('data-engine');
+						changeSearchEngine(engine);
+					});
+				});
+				
+				// 绑定自定义搜索引擎事件
+				document.getElementById('add-custom-engine-btn').addEventListener('click', addCustomEngine);
+			}
+
+			// 显示语言设置界面
+			function showLanguageUI() {
+				languageUI.style.display = 'flex';
+				settingsUI.style.display = 'none';
+				
+				// 绑定语言选择事件
+				document.querySelectorAll('.language-option[data-lang]').forEach(option => {
+					option.addEventListener('click', function() {
+						const lang = this.getAttribute('data-lang');
+						changeLanguage(lang);
+					});
+				});
+			}
+
+			// 显示关于界面
+			function showAboutUI() {
+				aboutUI.style.display = 'flex';
+				settingsUI.style.display = 'none';
+			}
+
+			// 显示帮助界面
+			function showHelpUI() {
+				helpUI.style.display = 'flex';
+				settingsUI.style.display = 'none';
+			}
+
+			// 更新管理统计
+			function updateAdminStats() {
+				const totalUsers = users.length;
+				const ownerUsers = users.filter(user => user.role === 'Faster Owner').length;
+				const modUsers = users.filter(user => user.role === 'Faster Mod').length;
+				const normalUsers = totalUsers - ownerUsers - modUsers;
+				const bannedUsersCount = bannedUsers.length;
+				
+				document.getElementById('total-users').textContent = totalUsers;
+				document.getElementById('owner-users').textContent = ownerUsers;
+				document.getElementById('mod-users').textContent = modUsers;
+				document.getElementById('normal-users').textContent = normalUsers;
+				document.getElementById('banned-users').textContent = bannedUsersCount;
+			}
+
+			// 加载用户列表
+			function loadUserList() {
+				const userList = document.getElementById('user-list');
+				
+				let html = '';
+				users.forEach(user => {
+					const avatar = userAvatars[user.id] || '';
+					const nickname = userNicknames[user.id] || user.username;
+					const isBanned = bannedUsers.some(banned => banned.username === user.username || banned.email === user.email);
+					
+					html += `
+						<div class="user-item">
+							<div class="user-item-avatar" style="${avatar ? `background-image: url(${avatar})` : ''}">
+								${avatar ? '' : user.lastname.charAt(0).toUpperCase()}
+							</div>
+							<div class="user-details">
+								<div class="user-name">${nickname} ${isBanned ? '<span style="color: #dc3545;">(已封禁)</span>' : ''}</div>
+								<div class="user-email">${user.email || '无邮箱'} - ${user.username}</div>
+							</div>
+							<div class="user-role">${user.role}</div>
+							<div class="user-actions">
+								${user.role === 'Faster Mod' ? 
+									`<button class="small-btn danger demote-user" data-id="${user.id}">撤职</button>` : 
+									user.role !== 'Faster Owner' ? 
+										`<button class="small-btn success promote-user" data-id="${user.id}">任命Mod</button>` : 
+										''
+								}
+								${user.id !== currentUser.id ? 
+									`<button class="small-btn ${isBanned ? 'success' : 'danger'} ban-user" data-id="${user.id}">
+										${isBanned ? '解封' : '封禁'}
+									</button>` : 
+									''
+								}
+							</div>
+						</div>
+					`;
+				});
+				
+				userList.innerHTML = html;
+				
+				// 绑定用户操作事件
+				document.querySelectorAll('.promote-user').forEach(btn => {
+					btn.addEventListener('click', function() {
+						const userId = this.getAttribute('data-id');
+						promoteSpecificUser(userId);
+					});
+				});
+				
+				document.querySelectorAll('.demote-user').forEach(btn => {
+					btn.addEventListener('click', function() {
+						const userId = this.getAttribute('data-id');
+						demoteSpecificUser(userId);
+					});
+				});
+				
+				document.querySelectorAll('.ban-user').forEach(btn => {
+					btn.addEventListener('click', function() {
+						const userId = this.getAttribute('data-id');
+						const user = users.find(u => u.id === userId);
+						if (user) {
+							if (bannedUsers.some(banned => banned.username === user.username || banned.email === user.email)) {
+								unbanUser(user);
+							} else {
+								banUser(user);
+							}
+						}
+					});
+				});
+			}
+
+			// 加载Mod用户列表（只显示普通用户）
+			function loadModUserList() {
+				const userList = document.getElementById('mod-user-list');
+				const normalUsers = users.filter(user => user.role !== 'Faster Owner' && user.role !== 'Faster Mod');
+				
+				let html = '';
+				if (normalUsers.length === 0) {
+					html = '<p>暂无普通用户</p>';
+				} else {
+					normalUsers.forEach(user => {
+						const avatar = userAvatars[user.id] || '';
+						const nickname = userNicknames[user.id] || user.username;
+						const isBanned = bannedUsers.some(banned => banned.username === user.username || banned.email === user.email);
+						
+						html += `
+							<div class="user-item">
+								<div class="user-item-avatar" style="${avatar ? `background-image: url(${avatar})` : ''}">
+									${avatar ? '' : user.lastname.charAt(0).toUpperCase()}
+								</div>
+								<div class="user-details">
+									<div class="user-name">${nickname} ${isBanned ? '<span style="color: #dc3545;">(已封禁)</span>' : ''}</div>
+									<div class="user-email">${user.email || '无邮箱'} - ${user.username}</div>
+								</div>
+								<div class="user-role">${user.role}</div>
+								<div class="user-actions">
+									<button class="small-btn ${isBanned ? 'success' : 'danger'} ban-user" data-id="${user.id}">
+										${isBanned ? '解封' : '封禁'}
+									</button>
+								</div>
+							</div>
+						`;
+					});
+				}
+				
+				userList.innerHTML = html;
+				
+				// 绑定封禁/解封事件
+				document.querySelectorAll('.ban-user').forEach(btn => {
+					btn.addEventListener('click', function() {
+						const userId = this.getAttribute('data-id');
+						const user = users.find(u => u.id === userId);
+						if (user) {
+							if (bannedUsers.some(banned => banned.username === user.username || banned.email === user.email)) {
+								unbanUser(user);
+							} else {
+								banUser(user);
+							}
+						}
+					});
+				});
+			}
+
+			// 任命用户为Mod
+			function promoteUser() {
+				const username = prompt('请输入要任命为Mod的用户名:');
+				if (username) {
+					const user = users.find(u => u.username === username);
+					if (user) {
+						if (user.role === 'Faster Owner') {
+							alert('无法对Owner进行操作！');
+							return;
+						}
+						
+						if (user.role === 'Faster Mod') {
+							alert('该用户已经是Mod！');
+							return;
+						}
+						
+						user.role = 'Faster Mod';
+						localStorage.setItem('fasterUsers', JSON.stringify(users));
+						updateAdminStats();
+						loadUserList();
+						alert(`已成功任命 ${username} 为Mod！`);
+					} else {
+						alert('未找到该用户！');
+					}
+				}
+			}
+
+			// 撤职Mod
+			function demoteUser() {
+				const username = prompt('请输入要撤职的Mod用户名:');
+				if (username) {
+					const user = users.find(u => u.username === username);
+					if (user) {
+						if (user.role === 'Faster Owner') {
+							alert('无法对Owner进行操作！');
+							return;
+						}
+						
+						if (user.role !== 'Faster Mod') {
+							alert('该用户不是Mod！');
+							return;
+						}
+						
+						user.role = '其他';
+						localStorage.setItem('fasterUsers', JSON.stringify(users));
+						updateAdminStats();
+						loadUserList();
+						alert(`已成功撤职 ${username} 的Mod身份！`);
+					} else {
+						alert('未找到该用户！');
+					}
+				}
+			}
+
+			// 任命特定用户为Mod
+			function promoteSpecificUser(userId) {
+				const user = users.find(u => u.id === userId);
+				if (user) {
+					user.role = 'Faster Mod';
+					localStorage.setItem('fasterUsers', JSON.stringify(users));
+					updateAdminStats();
+					loadUserList();
+					alert(`已成功任命 ${user.username} 为Mod！`);
+				}
+			}
+
+			// 撤职特定Mod
+			function demoteSpecificUser(userId) {
+				const user = users.find(u => u.id === userId);
+				if (user) {
+					user.role = '其他';
+					localStorage.setItem('fasterUsers', JSON.stringify(users));
+					updateAdminStats();
+					loadUserList();
+					alert(`已成功撤职 ${user.username} 的Mod身份！`);
+				}
+			}
+
+			// 封禁用户
+			function banUser(user) {
+				if (confirm(`确定要封禁用户 ${user.username} 吗？`)) {
+					bannedUsers.push({
+						username: user.username,
+						email: user.email,
+						bannedAt: new Date().toISOString()
+					});
+					localStorage.setItem('fasterBannedUsers', JSON.stringify(bannedUsers));
+					updateAdminStats();
+					loadUserList();
+					if (modAdminUI.style.display === 'flex') {
+						loadModUserList();
+					}
+					alert(`已成功封禁用户 ${user.username}！`);
+				}
+			}
+
+			// 解封用户
+			function unbanUser(user) {
+				if (confirm(`确定要解封用户 ${user.username} 吗？`)) {
+					bannedUsers = bannedUsers.filter(banned => 
+						banned.username !== user.username && banned.email !== user.email
+					);
+					localStorage.setItem('fasterBannedUsers', JSON.stringify(bannedUsers));
+					updateAdminStats();
+					loadUserList();
+					if (modAdminUI.style.display === 'flex') {
+						loadModUserList();
+					}
+					alert(`已成功解封用户 ${user.username}！`);
+				}
+			}
+
+			// 加载帐号列表
+			function loadAccountsList() {
+				const accountsList = document.getElementById('accounts-list');
+				const userAccounts = users.filter(user => user.email === currentUser.email);
+				
+				let html = '';
+				userAccounts.forEach(account => {
+					const isCurrent = account.id === currentUser.id;
+					const avatar = userAvatars[account.id] || '';
+					const nickname = userNicknames[account.id] || account.username;
+					html += `
+						<div class="account-item ${isCurrent ? 'current' : ''}" data-id="${account.id}">
+							<div class="account-item-avatar" style="${avatar ? `background-image: url(${avatar})` : ''}">
+								${avatar ? '' : account.lastname.charAt(0).toUpperCase()}
+							</div>
+							<div>
+								<div>${nickname}</div>
+								<div style="font-size: 0.9rem; color: var(--accent-color);">${account.role}</div>
+							</div>
+							${!isCurrent ? `<button class="action-btn danger delete-small-account" data-id="${account.id}">删除</button>` : ''}
+						</div>
+					`;
+				});
+				
+				accountsList.innerHTML = html;
+				
+				// 绑定小号删除事件
+				document.querySelectorAll('.delete-small-account').forEach(btn => {
+					btn.addEventListener('click', function(e) {
+						e.stopPropagation();
+						const accountId = this.getAttribute('data-id');
+						deleteSmallAccount(accountId);
+					});
+				});
+				
+				// 绑定帐号切换事件
+				document.querySelectorAll('.account-item').forEach(item => {
+					item.addEventListener('click', function() {
+						const accountId = this.getAttribute('data-id');
+						if (accountId !== currentUser.id) {
+							switchToAccount(accountId);
+						}
+					});
+				});
+			}
+
+			// 加载历史记录
+			function loadHistory() {
+				const historyList = document.getElementById('history-list');
+				const history = browsingHistory[currentUser.id] || [];
+				
+				let html = '';
+				if (history.length > 0) {
+					history.forEach(item => {
+						// 提取域名作为显示名称
+						let displayName = item.url;
+						try {
+							const url = new URL(item.url);
+							displayName = url.hostname;
+						} catch (e) {
+							// 如果URL解析失败，使用原始URL
+						}
+						
+						html += `
+							<div class="history-item" data-url="${item.url}">
+								<div class="history-url">${displayName}</div>
+								<div class="history-time">${new Date(item.timestamp).toLocaleString()}</div>
+							</div>
+						`;
+					});
+				} else {
+					html = '<p>暂无历史记录</p>';
+				}
+				
+				historyList.innerHTML = html;
+				
+				// 绑定历史记录点击事件
+				document.querySelectorAll('.history-item').forEach(item => {
+					item.addEventListener('click', function() {
+						const url = this.getAttribute('data-url');
+						if (url) {
+							loadUrl(url);
+							historyUI.style.display = 'none';
+							browserInterface.style.display = 'flex';
+						}
+					});
+				});
+			}
+
+			// 切换帐号
+			function switchToAccount(accountId) {
+				const account = users.find(user => user.id === accountId);
+				if (account) {
+					sessionStorage.setItem('currentUser', JSON.stringify(account));
+					currentUser = account;
+					updateUserInterface();
+					accountUI.style.display = 'none';
+					settingsUI.style.display = 'none';
+					browserInterface.style.display = 'flex';
+					alert(`已切换到帐号: ${account.username}`);
+				}
+			}
+
+			// 删除小号
+			function deleteSmallAccount(accountId) {
+				if (confirm('确定要删除这个帐号吗？此操作不可逆！')) {
+					users = users.filter(user => user.id !== accountId);
+					localStorage.setItem('fasterUsers', JSON.stringify(users));
+					loadAccountsList();
+					alert('帐号已删除');
+				}
+			}
+
+			// 清空所有用户数据（仅限Owner）
+			function clearAllUsers() {
+				if (confirm('确定要清空所有用户数据吗？此操作不可逆！')) {
+					// 只保留当前Owner用户
+					users = users.filter(user => user.id === currentUser.id);
+					localStorage.setItem('fasterUsers', JSON.stringify(users));
+					
+					// 清空其他用户数据
+					userSites = {};
+					userAvatars = {};
+					userBios = {};
+					userNicknames = {};
+					browsingHistory = {};
+					bannedUsers = [];
+					
+					localStorage.setItem('fasterUserSites', JSON.stringify(userSites));
+					localStorage.setItem('fasterUserAvatars', JSON.stringify(userAvatars));
+					localStorage.setItem('fasterUserBios', JSON.stringify(userBios));
+					localStorage.setItem('fasterUserNicknames', JSON.stringify(userNicknames));
+					localStorage.setItem('fasterBrowsingHistory', JSON.stringify(browsingHistory));
+					localStorage.setItem('fasterBannedUsers', JSON.stringify(bannedUsers));
+					
+					alert('所有用户数据已清空，仅保留当前Owner账户');
+					updateAdminStats();
+					loadUserList();
+				}
+			}
+
+			// 修改昵称
+			function editNickname() {
+				const currentNickname = userNicknames[currentUser.id] || currentUser.username;
+				const newNickname = prompt('请输入新昵称:', currentNickname);
+				if (newNickname !== null && newNickname.trim() !== '') {
+					userNicknames[currentUser.id] = newNickname.trim();
+					localStorage.setItem('fasterUserNicknames', JSON.stringify(userNicknames));
+					showAccountUI(); // 刷新界面
+					updateUserInterface();
+					alert('昵称修改成功！');
+				}
+			}
+
+			// 更改头像
+			function changeAvatar() {
+				const input = document.createElement('input');
+				input.type = 'file';
+				input.accept = 'image/*';
+				input.onchange = function(e) {
+					const file = e.target.files[0];
+					if (file) {
+						const reader = new FileReader();
+						reader.onload = function(event) {
+							userAvatars[currentUser.id] = event.target.result;
+							localStorage.setItem('fasterUserAvatars', JSON.stringify(userAvatars));
+							updateUserInterface();
+							showAccountUI(); // 刷新界面
+						};
+						reader.readAsDataURL(file);
+					}
+				};
+				input.click();
+			}
+
+			// 编辑个性介绍
+			function editBio() {
+				const currentBio = userBios[currentUser.id] || '🤫这个人很懒，什么也没有留下🤫\n🤟Donk🤟';
+				const newBio = prompt('请输入个性介绍:', currentBio);
+				if (newBio !== null) {
+					userBios[currentUser.id] = newBio;
+					localStorage.setItem('fasterUserBios', JSON.stringify(userBios));
+					showAccountUI(); // 刷新界面
+				}
+			}
+
+			// 修改密码
+			function changePassword() {
+				const newPassword = prompt('请输入新密码:');
+				if (newPassword && newPassword.length >= 6) {
+					const userIndex = users.findIndex(user => user.id === currentUser.id);
+					if (userIndex !== -1) {
+						users[userIndex].password = newPassword;
+						localStorage.setItem('fasterUsers', JSON.stringify(users));
+						alert('密码修改成功');
+					}
+				} else if (newPassword) {
+					alert('密码长度至少6位');
+				}
+			}
+
+			// 切换帐号
+			function switchAccount() {
+				// 已经在showAccountUI中实现了
+			}
+
+			// 注销帐号
+			function deleteAccount() {
+				if (confirm('确定要注销当前帐号吗？此操作不可逆！')) {
+					users = users.filter(user => user.id !== currentUser.id);
+					localStorage.setItem('fasterUsers', JSON.stringify(users));
+					
+					// 如果还有同邮箱的其他帐号，切换到第一个
+					const otherAccounts = users.filter(user => user.email === currentUser.email);
+					if (otherAccounts.length > 0) {
+						sessionStorage.setItem('currentUser', JSON.stringify(otherAccounts[0]));
+						currentUser = otherAccounts[0];
+						updateUserInterface();
+						alert(`帐号已注销，已切换到: ${currentUser.username}`);
+					} else {
+						// 没有其他帐号，退出登录
+						sessionStorage.removeItem('currentUser');
+						browserInterface.style.display = 'none';
+						welcomePage.style.display = 'flex';
+					}
+					accountUI.style.display = 'none';
+					settingsUI.style.display = 'none';
+				}
+			}
+
+			// 清除历史记录
+			function clearHistory() {
+				if (confirm('确定要清除所有历史记录吗？')) {
+					browsingHistory[currentUser.id] = [];
+					localStorage.setItem('fasterBrowsingHistory', JSON.stringify(browsingHistory));
+					loadHistory();
+				}
+			}
+
+			// 切换无痕模式
+			function toggleIncognitoMode() {
+				incognitoMode = !incognitoMode;
+				localStorage.setItem('fasterIncognitoMode', incognitoMode);
+				updateIncognitoButton();
+				alert(incognitoMode ? '无痕模式已开启' : '无痕模式已关闭');
+			}
+
+			// 更改主题
+			function changeTheme(theme) {
+				currentTheme = theme;
+				document.body.className = theme;
+				localStorage.setItem('fasterTheme', theme);
+				
+				// 更新主题选项的活跃状态
+				document.querySelectorAll('.theme-option').forEach(option => {
+					option.classList.remove('active');
+				});
+				document.querySelector(`.theme-option[data-theme="${theme}"]`).classList.add('active');
+				
+				alert('主题已切换！');
+			}
+
+			// 更改搜索引擎
+			function changeSearchEngine(engine) {
+				currentEngine = engine;
+				currentEngineIcon.innerHTML = searchEngines[engine].icon;
+				engineSelectorText.textContent = searchEngines[engine].name;
+				localStorage.setItem('fasterCurrentEngine', engine);
+				
+				// 更新搜索引擎选项的活跃状态
+				document.querySelectorAll('.language-option[data-engine]').forEach(option => {
+					option.classList.remove('active');
+				});
+				document.querySelector(`.language-option[data-engine="${engine}"]`).classList.add('active');
+				
+				alert(`默认搜索引擎已切换为: ${searchEngines[engine].name}`);
+			}
+
+			// 添加自定义搜索引擎
+			function addCustomEngine() {
+				const url = document.getElementById('custom-engine-input').value.trim();
+				if (url && url.includes('{query}')) {
+					const name = prompt('请输入搜索引擎名称:');
+					if (name) {
+						searchEngines[name.toLowerCase()] = {
+							icon: '<i class="fas fa-search"></i>',
+							name: name,
+							url: function(query) {
+								return url.replace('{query}', encodeURIComponent(query));
+							}
+						};
+						document.getElementById('custom-engine-input').value = '';
+						initSearchEngineOptions();
+						alert('自定义搜索引擎已添加');
+					}
+				} else {
+					alert('请输入有效的URL，并使用{query}作为搜索词占位符');
+				}
+			}
+
+			// 更改语言
+			function changeLanguage(lang) {
+				currentLanguage = lang;
+				localStorage.setItem('fasterLanguage', lang);
+				
+				// 更新语言选项的活跃状态
+				document.querySelectorAll('.language-option[data-lang]').forEach(option => {
+					option.classList.remove('active');
+				});
+				document.querySelector(`.language-option[data-lang="${lang}"]`).classList.add('active');
+				
+				alert('语言设置已更改！');
+			}
+
+			// 更新用户界面
+			function updateUserInterface() {
+				const avatar = userAvatars[currentUser.id] || '';
+				const nickname = userNicknames[currentUser.id] || currentUser.username;
+				
+				userAvatar.style.backgroundImage = avatar ? `url(${avatar})` : '';
+				userAvatar.innerHTML = avatar ? 
+					'<div class="user-badge" id="user-badge" style="display: none;"></div>' : 
+					currentUser.lastname.charAt(0).toUpperCase() + '<div class="user-badge" id="user-badge" style="display: none;"></div>';
+				
+				// 更新徽章
+				if (currentUser.role === 'Faster Owner') {
+					userBadge.className = 'user-badge owner';
+					userBadge.innerHTML = '<i class="fas fa-crown"></i>';
+					userBadge.style.display = 'flex';
+					adminCard.style.display = 'block';
+					modAdminCard.style.display = 'none';
+				} else if (currentUser.role === 'Faster Mod') {
+					userBadge.className = 'user-badge mod';
+					userBadge.innerHTML = '<i class="fas fa-shield-alt"></i>';
+					userBadge.style.display = 'flex';
+					adminCard.style.display = 'none';
+					modAdminCard.style.display = 'block';
+				} else {
+					userBadge.style.display = 'none';
+					adminCard.style.display = 'none';
+					modAdminCard.style.display = 'none';
+				}
+			}
+
+			// 加载用户网站
+			function loadUserSites() {
+				const quickSites = document.getElementById('quick-sites');
+				const addButton = quickSites.querySelector('.add-site-btn');
+				quickSites.innerHTML = '';
+				quickSites.appendChild(addButton);
+				
+				const sites = userSites[currentUser.id] || [];
+				sites.forEach(site => {
+					const siteElement = document.createElement('div');
+					siteElement.className = 'site-item';
+					siteElement.setAttribute('data-url', site.url);
+					siteElement.innerHTML = `
+						<div class="site-icon" style="background: var(--accent-color);">
+							<i class="fas fa-globe"></i>
+						</div>
+						<div class="site-name">${site.name}</div>
+					`;
+					
+					siteElement.addEventListener('click', function() {
+						loadUrl(site.url);
+					});
+					
+					quickSites.insertBefore(siteElement, addButton);
+				});
+				
+				// 添加网站按钮事件
+				addButton.addEventListener('click', function() {
+					const siteName = prompt('请输入网站名称:');
+					let siteUrl = prompt('请输入网站地址:');
+					
+					if (siteName && siteUrl) {
+						if (!siteUrl.startsWith('http')) {
+							siteUrl = 'https://' + siteUrl;
+						}
+						
+						if (!userSites[currentUser.id]) {
+							userSites[currentUser.id] = [];
+						}
+						
+						userSites[currentUser.id].push({
+							name: siteName,
+							url: siteUrl,
+							id: Date.now().toString()
+						});
+						
+						localStorage.setItem('fasterUserSites', JSON.stringify(userSites));
+						loadUserSites();
+					}
+				});
+			}
+
+			// 搜索引擎选择
+			engineSelector.addEventListener('click', function() {
+				engineDropdown.classList.toggle('show');
+			});
+
+			// 选择搜索引擎
+			engineDropdown.querySelectorAll('.engine-option').forEach(option => {
+				option.addEventListener('click', function() {
+					const engine = this.getAttribute('data-engine');
+					currentEngine = engine;
+					currentEngineIcon.innerHTML = searchEngines[engine].icon;
+					engineSelectorText.textContent = searchEngines[engine].name;
+					engineDropdown.classList.remove('show');
+					localStorage.setItem('fasterCurrentEngine', engine);
+				});
+			});
+
+			// 点击其他地方关闭下拉菜单
+			document.addEventListener('click', function(e) {
+				if (!engineSelector.contains(e.target)) {
+					engineDropdown.classList.remove('show');
+				}
+			});
+
+			// 主题切换功能
+			themeChangers.forEach(btn => {
+				btn.addEventListener('click', function() {
+					const theme = this.getAttribute('data-theme');
+					currentTheme = theme;
+					document.body.className = theme;
+					localStorage.setItem('fasterTheme', theme);
+				});
+			});
+
+			// 主页按钮
+			homeBtn.addEventListener('click', function() {
+				goHome();
+			});
+
+			// 搜索功能
+			function performSearch(query, isMainSearch = false) {
+				if (!query) return;
+				
+				if (isValidUrl(query)) {
+					let url = query;
+					if (!url.startsWith('http')) {
+						url = 'https://' + url;
+					}
+					loadUrl(url);
+					return;
+				}
+				
+				const searchUrl = searchEngines[currentEngine].url(query);
+				if (searchUrl) {
+					loadUrl(searchUrl);
+				}
+				
+				if (!isMainSearch) {
+					mainSearchInput.value = query;
+				}
+			}
+			
+			function isValidUrl(string) {
+				try {
+					new URL(string);
+					return true;
+				} catch (_) {
+					return string.includes('.') && 
+						  (string.includes('.com') || string.includes('.cn') || 
+						   string.includes('.org') || string.includes('.net') ||
+						   string.includes('.io') || string.includes('.dev'));
+				}
+			}
+			
+			// 网站加载功能
+			function loadUrl(url) {
+				console.log('正在加载:', url);
+				
+				// 记录历史（如果不是无痕模式）
+				if (!incognitoMode && currentUser) {
+					if (!browsingHistory[currentUser.id]) {
+						browsingHistory[currentUser.id] = [];
+					}
+					browsingHistory[currentUser.id].unshift({
+						url: url,
+						timestamp: Date.now()
+					});
+					// 只保留最近50条记录
+					browsingHistory[currentUser.id] = browsingHistory[currentUser.id].slice(0, 50);
+					localStorage.setItem('fasterBrowsingHistory', JSON.stringify(browsingHistory));
+				}
+				
+				homePage.style.display = 'none';
+				webview.style.display = 'block';
+				
+				webview.style.width = '100%';
+				webview.style.height = '100%';
+				webview.style.position = 'absolute';
+				webview.style.top = '0';
+				webview.style.left = '0';
+				
+				webview.setAttribute('sandbox', 'allow-same-origin allow-scripts allow-popups allow-forms allow-downloads allow-modals allow-orientation-lock allow-pointer-lock allow-presentation allow-storage-access-by-user-activation allow-top-navigation allow-top-navigation-by-user-activation');
+				webview.setAttribute('referrerpolicy', 'no-referrer');
+				
+				try {
+					webview.src = url;
+				} catch (error) {
+					console.error('加载URL时出错:', error);
+					webview.srcdoc = `
+						<html>
+							<head><title>加载失败</title></head>
+							<body style="font-family: Arial, sans-serif; padding: 20px; text-align: center;">
+								<h2>无法加载页面</h2>
+								<p>抱歉，无法加载 ${url}</p>
+								<p>错误信息: ${error.message}</p>
+								<p><a href="${url}" target="_blank" rel="noopener">在新窗口中打开</a></p>
+							</body>
+						</html>
+					`;
+				}
+				
+				webview.addEventListener('load', function() {
+					console.log('页面加载完成:', url);
+				});
+				
+				webview.addEventListener('error', function(e) {
+					console.error('iframe加载错误:', e);
+					webview.srcdoc = `
+						<html>
+							<head><title>加载失败</title></head>
+							<body style="font-family: Arial, sans-serif; padding: 20px; text-align: center;">
+								<h2>无法加载页面</h2>
+								<p>抱歉，无法加载 ${url}</p>
+								<p>这可能是因为网站的安全策略阻止了在iframe中加载。</p>
+								<p><a href="${url}" target="_blank" rel="noopener">在新窗口中打开</a></p>
+							</body>
+						</html>
+					`;
+				});
+			}
+			
+			// 返回主页
+			function goHome() {
+				homePage.style.display = 'flex';
+				webview.style.display = 'none';
+				webview.style.position = 'relative';
+			}
+			
+			// 顶部搜索框搜索
+			pcSearchButton.addEventListener('click', function() {
+				performSearch(pcSearchInput.value.trim(), false);
+			});
+			
+			pcSearchInput.addEventListener('keypress', function(e) {
+				if (e.key === 'Enter') {
+					performSearch(pcSearchInput.value.trim(), false);
+				}
+			});
+			
+			// 主搜索框搜索
+			mainSearchButton.addEventListener('click', function() {
+				performSearch(mainSearchInput.value.trim(), true);
+			});
+			
+			mainSearchInput.addEventListener('keypress', function(e) {
+				if (e.key === 'Enter') {
+					performSearch(mainSearchInput.value.trim(), true);
+				}
+			});
+
+			// 退出登录
+			logoutBtn.addEventListener('click', function() {
+				if (confirm('确定要退出登录吗？')) {
+					sessionStorage.removeItem('currentUser');
+					browserInterface.style.display = 'none';
+					welcomePage.style.display = 'flex';
+					userBadge.style.display = 'none';
+				}
+			});
+
+			// 初始化
+			initializeInterface();
+			setupBackButtons(); // 设置返回按钮事件监听器
+			initAdvantageAnimations();
+			
+			// 检查是否已登录
+			if (currentUser) {
+				welcomePage.style.display = 'none';
+				browserInterface.style.display = 'flex';
+				updateUserInterface();
+				loadUserSites();
+			}
+		});
+/*总字符数：139733，总行：3830*/
+	</script>
+</body>
+</html>
